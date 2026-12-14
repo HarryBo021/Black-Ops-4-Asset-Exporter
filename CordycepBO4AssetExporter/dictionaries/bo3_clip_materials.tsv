@@ -1,0 +1,98 @@
+// BO3's stock clip materials (art_assets\t6_legacy\texture_assets\clip.gdt, texture_assets\tools.gdt): name, compiled contents (model collmap: | 0x20000000), surface type
+// bits worked out 2026-10-22 against BO3's compiled zm_island / zm_zod / zm_castle / zm_genesis clip materials: aiClip 0x20000, aiSightClip 0x1000, bulletClip 0x2000, canShootClip 0x40, itemClip 0x400, missileClip 0x80, playerClip 0x10000, playerVehicleClip 0x40000, utilityClip 0x400000, vehicleClip 0x200, noPenetrate 0x10
+// only clip materials (ladder, tool_transparent... set the same clip bits but are different tools)
+plastic_clip	0x20430600	plastic
+plastic_clip_full	0x204336c0	plastic
+plastic_clip_nosight	0x20431640	plastic
+metal_clip_player	0x20010000	metal
+metal_clip_catwalk	0x20430600	metalcatwalk
+foliage_clip_player	0x20011000	foliage
+concrete_clip_nofall	0x20430600	concrete
+cloth_clip_nofall	0x20430600	cloth
+glass_clip_bulletproof	0x20430210	glassbulletproof
+glass_clip_car	0x20430200	glasscar
+metal_clip_car	0x20431600	metalcar
+metal_clip_hollow	0x20430600	metalhollow
+metal_clip_thin	0x20430600	metalthin
+clip_utility	0x20400000	
+clip_slick_player	0x20010000	
+clip_playervehicle_only	0x20040000	
+clip_player_playervehicle	0x20050000	
+clip_out_of_bounds	0x20002040	
+brick_clip	0x20430600	brick
+brick_clip_full	0x204336c0	brick
+brick_clip_nosight	0x20431640	brick
+brick_clip_player	0x20410000	brick
+carpet_clip	0x20430600	carpet
+carpet_clip_full	0x204336c0	carpet
+carpet_clip_nosight	0x20431640	carpet
+clip	0x20430200	
+clip_ai	0x20020000	
+clip_full	0x204336c0	
+clip_missile	0x20000080	
+clip_missile_no_player	0x200000c0	
+clip_missile_nosight_wood	0x200316c0	wood
+clip_nosight	0x20431640	
+clip_nosight_nothing	0x20431640	
+clip_nosight_novehicle	0x20431440	
+clip_novehicle	0x20430000	
+clip_oneway	0x20010200	
+clip_physics	0x20000400	
+clip_player	0x20010000	
+clip_player_vehicle	0x20010200	
+clip_slick	0x20430600	
+clip_vehicle	0x20000200	
+clip_water_player	0x20030000	water
+clip_weapon	0x20002040	
+clip_weapon_noimpact	0x20002040	
+cloth_clip	0x20430600	cloth
+cloth_clip_full	0x204336c0	cloth
+cloth_clip_nosight	0x20431600	cloth
+concrete_clip	0x20430600	concrete
+concrete_clip_full	0x204336c0	concrete
+concrete_clip_nosight	0x20431640	concrete
+concrete_clip_player	0x20010000	concrete
+dirt_clip	0x20430600	dirt
+dirt_clip_full	0x204336c0	dirt
+dirt_clip_nosight	0x20431640	dirt
+fence_clip	0x20430480	metal
+foliage_clip	0x20001000	foliage
+glass_clip	0x20430200	glass
+glass_clip_full	0x20433680	glass
+glass_clip_no_penetrate	0x20430210	glass
+grass_clip	0x20430600	grass
+grass_clip_full	0x204336c0	grass
+grass_clip_nosight	0x20431640	grass
+ice_clip	0x20430600	ice
+ice_clip_full	0x204336c0	ice
+ice_clip_nosight	0x20431640	ice
+metal_clip	0x20430600	metal
+metal_clip_full	0x204336c0	metal
+metal_clip_nosight	0x20431640	metal
+metal_clip_nosight_noai	0x20011640	metal
+metal_clip_nosight_nophysics	0x20031240	metal
+mud_clip	0x20430600	mud
+mud_clip_full	0x204336c0	mud
+mud_clip_nosight	0x20431640	mud
+nosight_noclip	0x20001040	
+plaster_clip	0x20430600	plaster
+plaster_clip_full	0x204336c0	plaster
+plaster_clip_nosight	0x20431640	plaster
+rock_clip	0x20430600	rock
+rock_clip_full	0x204336c0	rock
+rock_clip_nosight	0x20431640	rock
+rock_clip_novehicle	0x20430400	rock
+rock_clip_player	0x20010000	rock
+sand_clip	0x20430600	sand
+sand_clip_full	0x204336c0	sand
+sand_clip_nosight	0x20431640	sand
+snow_clip	0x20430600	snow
+snow_clip_full	0x204336c0	snow
+snow_clip_nosight	0x20431640	snow
+stone_clip	0x20430600	rock
+stone_clip_full	0x204336c0	rock
+stone_clip_nosight	0x20431640	rock
+wood_clip	0x20430600	wood
+wood_clip_full	0x204336d0	wood
+wood_clip_nosight	0x20431640	wood
+wood_clip_player	0x20010000	wood

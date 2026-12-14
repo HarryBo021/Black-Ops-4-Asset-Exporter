@@ -1,0 +1,33 @@
+{
+	"gfx8_trail_laser_em_gp_i06" ( "material.gdf" )
+	{
+		"alphaRevealMap" "fxt_trail_laser_mask"
+		"colorMap" "fxt_trail_laser"
+		"desaturationAmount" "0"
+		"materialCategory" "Effect"
+		"materialType" "effect_lit_emissive_blend"
+		"scaleRGB" "0.015625"
+		"surfaceType" "<none>"
+		"template" "material.template"
+		"textureAtlasColumnCount" "1"
+		"textureAtlasRowCount" "1"
+		"translucentShadowOpacity" "1"
+		"usage" "<not in editor>"
+		"useOldHDRScale" "0"
+	}
+	"gfx_smk_trail_billow_em_pb_i16_no_grf" ( "material.gdf" )
+	{
+		"colorMap" "fxt_smk_trail_billow"
+		"desaturationAmount" "0"
+		"materialCategory" "Effect"
+		"materialType" "effect_lit_emissive_blend"
+		"scaleRGB" "16"
+		"surfaceType" "<none>"
+		"template" "material.template"
+		"textureAtlasColumnCount" "1"
+		"textureAtlasRowCount" "1"
+		"translucentShadowOpacity" "1"
+		"usage" "<not in editor>"
+		"useOldHDRScale" "1"
+	}
+}

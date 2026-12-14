@@ -1,0 +1,461 @@
+# BO4 -> BO3 weapon GDT keys still unmapped
+
+Single source of truth for what Core\Bo4Weapons.cs does not write yet. When a key gets mapped, DELETE its line here (and note the offset in the code / memory). Rebuild only if the BO3 GDF key set changes (scratchpad mklist.ps1 regenerates it from the 2026-10-14 audit + changes).
+
+Columns: key | type | GDFs.
+
+## A. Located in BO4, not written yet (0)
+
+## B. BO3 never sets these (0 / empty on every stock weapon) - template value is already right (12)
+
+- `attachViewModelTag#` | BoneCombo | bulletweapon,projectileweapon
+- `attachWorldModelTag#` | BoneCombo | bulletweapon,projectileweapon
+- `viewFlashOffsetF` | Vector3 | bulletweapon,dualwieldweapon
+- `viewShellEjectOffsetF` | Vector3 | bulletweapon,dualwieldweapon
+- `viewShellEjectRotationP` | Float | bulletweapon,dualwieldweapon
+- `viewShellEjectRotationR` | Float | bulletweapon,dualwieldweapon
+- `viewShellEjectRotationY` | Float | bulletweapon,dualwieldweapon
+- `worldFlashOffsetF` | Vector3 | bulletweapon,dualwieldweapon
+- `worldShellEjectOffsetF` | Vector3 | bulletweapon,dualwieldweapon
+- `worldShellEjectRotationP` | Float | bulletweapon,dualwieldweapon
+- `worldShellEjectRotationR` | Float | bulletweapon,dualwieldweapon
+- `worldShellEjectRotationY` | Float | bulletweapon,dualwieldweapon
+
+## C. Tried and rejected / ambiguous (see bo4-weapon-export memory) (6)
+
+- `activeReticleType` | Combo | turretweapon
+- `ammoCounterClip` | Combo | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `blur_screen` | CheckBox | gadget
+- `fightDist` | Float | bulletweapon,projectileweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `idleSpeedFromFireTransitionTime` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `power_recharge_disable_on_emp` | CheckBox | gadget
+
+## D. Not in BO4 (BO3 features BO4 dropped: wall run / double jump / leap / slide / mantle / dive / cast / grapple anims / removed gadgets, plus fields BO4's WeaponDef lacks) (135)
+
+- `adsWallRunBobScalar` | Float | bulletweapon,projectileweapon
+- `bShowModelInEachHand` | CheckBox | bulletweapon,projectileweapon,grenadeweapon
+- `camo_bread_crumb_duration` | Int | gadget
+- `camo_invisibility_alert_time` | Int | gadget
+- `camo_invisibility_flicker_extension_time` | Int | gadget
+- `camo_invisibility_flicker_radius_extension` | Float | gadget
+- `camo_invisibility_radius` | Int | gadget
+- `camo_invisibility_takedown_response_radius` | Int | gadget
+- `camo_invisibility_takedown_reveal_time` | Int | gadget
+- `camo_takedown_power_gain` | Int | gadget
+- `castAbility` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `castIn` | AssetCombo | bulletweapon,projectileweapon
+- `castInTime` | Float | bulletweapon,projectileweapon
+- `castLoop` | AssetCombo | bulletweapon,projectileweapon
+- `castLoopTime` | Float | bulletweapon,projectileweapon
+- `castOut` | AssetCombo | bulletweapon,projectileweapon
+- `castOutHit` | AssetCombo | bulletweapon,projectileweapon
+- `castOutHitTime` | Float | bulletweapon,projectileweapon
+- `castOutTime` | Float | bulletweapon,projectileweapon
+- `castPassiveIn` | AssetCombo | bulletweapon,projectileweapon
+- `castPassiveLoop` | AssetCombo | bulletweapon,projectileweapon
+- `castPassiveOut` | AssetCombo | bulletweapon,projectileweapon
+- `castTime` | Float | bulletweapon,projectileweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `diveInTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `diveLoopTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `diveOutTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `doubleJumpCancel` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `doubleJumpIn` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `doubleJumpLoop` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `doubleJumpOut` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `duckedSprintOfsF` | Float | meleeweapon,dualwieldweapon
+- `duckedSprintOfsR` | Float | meleeweapon,dualwieldweapon
+- `duckedSprintOfsU` | Float | meleeweapon,dualwieldweapon
+- `duckedSprintRotP` | Float | meleeweapon,dualwieldweapon
+- `duckedSprintRotR` | Float | meleeweapon,dualwieldweapon
+- `duckedSprintRotY` | Float | meleeweapon,dualwieldweapon
+- `duckedSprintScale` | Float | meleeweapon,dualwieldweapon
+- `escort_drone_bullet_dmg_power_loss` | Float | gadget
+- `escort_drone_burst_count_max` | Float | gadget
+- `escort_drone_burst_count_min` | Float | gadget
+- `escort_drone_burst_power_loss` | Int | gadget
+- `escort_drone_burst_wait_time` | Int | gadget
+- `escort_drone_exp_dmg_power_loss` | Float | gadget
+- `escort_drone_hover_dist` | Int | gadget
+- `escort_drone_launch_dist` | Int | gadget
+- `escort_drone_misc_dmg_power_loss` | Float | gadget
+- `escort_drone_target_acquire_time` | Int | gadget
+- `escort_drone_tether_max_dist` | Int | gadget
+- `escort_drone_tether_min_dist` | Int | gadget
+- `fireTypeIcon` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `flashback_rewindDistance` | Float | gadget
+- `flashback_rewindTime` | Int | gadget
+- `flashback_screenFlashShotFadeTime` | Float | gadget
+- `flashback_screenFlashWhiteFadeTime` | Float | gadget
+- `grappleAnchorAscend` | AssetCombo | projectileweapon
+- `grappleAnchorAscendTime` | Float | projectileweapon
+- `grappleAnchorYank` | AssetCombo | projectileweapon
+- `grappleAnchorYankTime` | Float | projectileweapon
+- `grappleAscendEnd` | AssetCombo | projectileweapon
+- `grappleAscendEndTime` | Float | projectileweapon
+- `grappleAscendLoop` | AssetCombo | projectileweapon
+- `grappleExtendLoop` | AssetCombo | projectileweapon
+- `grappleNoTarget` | AssetCombo | projectileweapon
+- `grappleNoTargetTime` | Float | projectileweapon
+- `grappleStart` | AssetCombo | projectileweapon
+- `grappleStartTime` | Float | projectileweapon
+- `grappleWobbleAngTime` | Float | projectileweapon
+- `grappleWobbleMaxAng` | Float | projectileweapon
+- `grappleWobbleTime` | Float | projectileweapon
+- `grappleYankEndTime` | Float | projectileweapon
+- `grappleYankLoop` | AssetCombo | projectileweapon
+- `gunsmithWeaponXCam` | AssetCombo | projectileweapon
+- `leap_cancel` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `leap_in` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `leap_loop` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `leap_out` | AssetCombo | bulletweapon,projectileweapon,gasweapon
+- `leapCancelTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `leapInTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `leapLoopTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `leapOutTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `mantleOfsF` | Float | bulletweapon,projectileweapon,gasweapon,dualwieldprojectileweapon
+- `mantleOfsR` | Float | bulletweapon,projectileweapon,gasweapon,dualwieldprojectileweapon
+- `mantleOfsU` | Float | bulletweapon,projectileweapon,gasweapon,dualwieldprojectileweapon
+- `mantleRotP` | Float | bulletweapon,projectileweapon,meleeweapon,gasweapon,dualwieldprojectileweapon
+- `mantleRotR` | Float | bulletweapon,projectileweapon,meleeweapon,gasweapon,dualwieldprojectileweapon
+- `mantleRotY` | Float | bulletweapon,projectileweapon,meleeweapon,gasweapon,dualwieldprojectileweapon
+- `meleeEndFatalAnimEarlyTime` | Float | projectileweapon,grenadeweapon,gasweapon
+- `movementMultiplierWallrun` | Float | gadget
+- `multiRocket_acquisition_time` | Int | gadget
+- `multiRocket_fire_interval` | Int | gadget
+- `multiRocket_fire_power_loss` | Int | gadget
+- `multirocket_target_number` | Int | gadget
+- `multiRocket_target_radius` | Int | gadget
+- `paintshopXCam` | AssetCombo | projectileweapon
+- `projExplosionEffect2ForceNormalUp` | CheckBox | projectileweapon,grenadeweapon
+- `projExplosionEffect3ForceNormalUp` | CheckBox | grenadeweapon
+- `projExplosionEffect4ForceNormalUp` | CheckBox | grenadeweapon
+- `projExplosionEffect5ForceNormalUp` | CheckBox | grenadeweapon
+- `projPassThroughActorsAndPlayers` | CheckBox | projectileweapon
+- `shield_blast_protection_120` | Float | gadget
+- `shield_blast_protection_180` | Float | gadget
+- `shield_blast_protection_30` | Float | gadget
+- `shield_blast_protection_60` | Float | gadget
+- `shield_reflect_actor_accuracy_multiplier` | Float | gadget
+- `shield_reflect_aim_assist_lerp` | Float | gadget
+- `shield_reflect_damage_multiplier` | Float | gadget
+- `shield_reflect_power_gain` | Int | gadget
+- `shield_reflect_power_loss` | Int | gadget
+- `slide_in` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldprojectileweapon
+- `slide_in_air` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldprojectileweapon
+- `slide_out` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `speed_wallrun_out_scale` | Float | gadget
+- `swimDiveIn` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `swimDiveLoop` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `swimDiveOut` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `trmInAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `trmInLowAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `trmOutAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `trmOutLowAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `trmOverAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `trmOverLeftAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `trmOverRightAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `turret_fire_power_loss` | Int | gadget
+- `wallRunInAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `wallRunInTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `wallRunLoopAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `wallRunLoopTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `wallRunOfsF` | Float | bulletweapon
+- `wallRunOfsR` | Float | bulletweapon
+- `wallRunOfsU` | Float | bulletweapon
+- `wallRunOutAnim` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `wallRunOutTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `wallRunRotP` | Float | bulletweapon
+- `wallRunRotR` | Float | bulletweapon
+- `wallRunRotY` | Float | bulletweapon
+
+## E. Sounds BO4 keeps no data for (34)
+
+Checked 2026-10-14: on the 45 BO3/BO4 shared weapons (HydraX dumps) only claymore_zm sets any of these (fly_generic_* raise / putaway / ADS / first raise) - BO3 plays them from anim notetracks. Their hashes are nowhere in BO4's claymore (W/T, one pointer deep). BO4's unmapped sound slots hold other things: 0x1e0 / 0x210 per-class fire sounds, 0x2c0-0x300 grapple-only, 0x310 sniper headshot (mpl_sniper_skullshot_plr), 0x600/0x610 shell casing - none are BO3 keys. Template values stay.
+
+- `adsLowerSoundPlayer` | String | bulletweapon,projectileweapon
+- `adsRaiseSoundPlayer` | String | bulletweapon,projectileweapon
+- `altSwitchSound` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `altSwitchSoundPlayer` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `ammoPickupSound` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `ammoPickupSoundPlayer` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `breakdownSound` | String | bulletweapon,dualwieldweapon
+- `breakdownSoundPlayer` | String | bulletweapon,dualwieldweapon
+- `deploySound` | String | bulletweapon,dualwieldweapon
+- `deploySoundPlayer` | String | bulletweapon,dualwieldweapon
+- `finishDeploySound` | String | bulletweapon,dualwieldweapon
+- `finishDeploySoundPlayer` | String | bulletweapon,dualwieldweapon
+- `firstRaiseSound` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `firstRaiseSoundPlayer` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `flameCooldownSound` | String | gasweapon
+- `flameCooldownSoundPlayer` | String | gasweapon
+- `flameIgniteSound` | String | gasweapon
+- `flameIgniteSoundPlayer` | String | gasweapon
+- `flameOffLoopSound` | String | gasweapon
+- `flameOffLoopSoundPlayer` | String | gasweapon
+- `flameOnLoopSound` | String | gasweapon
+- `flameOnLoopSoundPlayer` | String | gasweapon
+- `noteTrackSoundA` | String | gasweapon
+- `noteTrackSoundB` | String | gasweapon
+- `noteTrackSoundC` | String | gasweapon
+- `noteTrackSoundD` | String | gasweapon
+- `pickupSound` | String | projectileweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `pickupSoundPlayer` | String | projectileweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `putawaySound` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `putawaySoundPlayer` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `raiseSound` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `raiseSoundPlayer` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `stopFireSound` | String | turretweapon
+- `stopFireSoundPlayer` | String | turretweapon
+
+## F. Not located yet (219)
+
+Notes 2026-10-14 (all 8 ZM maps loaded, 1144 weapons): renamed in BO4 - adsOverlayReticle/Interface = overlayReticle/overlayInterface (enums; not in the 0x594-0x5ac run, those are floats), adsOverlayShader(+LowRes) = overlayMaterial(+LowRes) (W images), reticleWidget = luigiReticleWidget, explodeWhenStationary = bProjExplodeWhenStationary, min/maxHor/VertTurnSpeed = minTurnSpeed[2]/maxTurnSpeed[2]. Anim slots exist in the BO4 enum for detonate / fire-delay-left / hold-fire-left x3 / swim-combat-fire-left, but no loaded weapon fills a slot that identifies them (retail 310 fire_hold x4, 314 lh_fire x5). Turret floats (arcs, robotech, scan): window 0x9c0-0xa40 has BO4 inserts and turrets carry the AR's values there - not placeable by value. inventoryType = T 0x58c. Methods tried: code co-occurrence (scratchpad codematch.cs, CM_WINDOW=1), shared-weapon values (shared2.cs), sorted windows (winshow.cs).
+
+- `accuracy` | Float | turretweapon
+- `activatesSlamAsMelee` | CheckBox | bulletweapon
+- `acv_` | AssetCombo | bulletweapon
+- `adsGunKickReducedKickBullets` | Int | bulletweapon,dualwieldweapon
+- `adsMoveSpeedTransitionTimeIn` | Float | bulletweapon,projectileweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `adsMoveSpeedTransitionTimeOut` | Float | bulletweapon,projectileweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `adsOnly` | CheckBox | bulletweapon
+- `adsOverlayInterface` | Combo | projectileweapon,dualwieldprojectileweapon,turretweapon
+- `adsOverlayReticle` | Combo | bulletweapon,projectileweapon,dualwieldweapon,dualwieldprojectileweapon
+- `adsOverlayShader` | String | bulletweapon,projectileweapon,dualwieldweapon,dualwieldprojectileweapon,turretweapon
+- `adsOverlayShaderLowRes` | String | bulletweapon,dualwieldweapon
+- `adsScopeBlurRadius` | Float | bulletweapon
+- `adsTransBlendTime` | Float | bulletweapon,gasweapon,dualwieldweapon
+- `adsZoomFov1` | Float | dualwieldweapon,dualwieldprojectileweapon
+- `adsZoomFov2` | Float | dualwieldweapon,dualwieldprojectileweapon
+- `adsZoomFov3` | Float | dualwieldweapon,dualwieldprojectileweapon
+- `aimAssistAdsDelay` | Float | bulletweapon
+- `AIOverlayDescription` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `airburstWeapon` | CheckBox | projectileweapon
+- `allowKnockback` | CheckBox | projectileweapon,grenadeweapon
+- `allowsDetonateDuringReload` | CheckBox | projectileweapon
+- `ammoDisplayName` | String | bulletweapon
+- `animHorRotateInc` | Int | turretweapon
+- `avoidDropCleanup` | CheckBox | bulletweapon,projectileweapon,dualwieldweapon,dualwieldprojectileweapon
+- `barrelCooldownMinCount` | Int | bulletweapon,dualwieldweapon
+- `bAuxiliaryTrace` | CheckBox | projectileweapon,grenadeweapon
+- `bBoxTraceSymmetrical` | CheckBox | projectileweapon,grenadeweapon
+- `bDynamicLadderSight` | CheckBox | projectileweapon
+- `bottomArc` | Int | turretweapon
+- `bounceRandomness` | Float | projectileweapon,turretweapon
+- `breakdownTime` | Float | bulletweapon,dualwieldweapon
+- `bSetUsedStat` | CheckBox | grenadeweapon,turretweapon
+- `bulletImpactExplode` | CheckBox | bulletweapon,turretweapon
+- `bUseRigidBodyOnVehicle` | CheckBox | grenadeweapon
+- `chargeShotCancelIfTriggerReleasedBeforeMinTime` | CheckBox | bulletweapon,projectileweapon,dualwieldweapon
+- `crackSoundAngle` | Float | bulletweapon
+- `crackSoundRange` | Float | bulletweapon
+- `crouchMountedWeapdef` | String | bulletweapon,dualwieldweapon
+- `curveballForce` | Float | grenadeweapon
+- `curveballMaxRadius` | Int | grenadeweapon
+- `customBool0` | CheckBox | projectileweapon
+- `customBool1` | CheckBox | bulletweapon
+- `customBool2` | CheckBox | projectileweapon
+- `customBool3` | CheckBox | bulletweapon
+- `customBool4` | CheckBox | bulletweapon,projectileweapon
+- `customBool5` | CheckBox | projectileweapon
+- `customFloat0` | Float | bulletweapon
+- `customFloat1` | Float | projectileweapon
+- `customFloat2` | Float | projectileweapon
+- `cycleMeleeChargeAnims` | CheckBox | bulletweapon
+- `damageDuration` | Float | gasweapon
+- `damageInterval` | Float | gasweapon
+- `deployTime` | Float | bulletweapon,dualwieldweapon
+- `destabilizationCurvatureMax` | Float | projectileweapon,dualwieldprojectileweapon,turretweapon
+- `destabilizationRateTime` | Float | projectileweapon,dualwieldprojectileweapon,turretweapon
+- `destabilizeDistance` | Int | projectileweapon,dualwieldprojectileweapon,turretweapon
+- `detonateAnim` | AssetCombo | projectileweapon,grenadeweapon
+- `disableSlamInAir` | CheckBox | bulletweapon
+- `disableWeaponRest` | CheckBox | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `disallowUseAsOffhandMelee` | CheckBox | bulletweapon
+- `doEmpDestroyFx` | CheckBox | grenadeweapon,turretweapon
+- `doesFireDamage` | CheckBox | projectileweapon,grenadeweapon,dualwieldprojectileweapon,turretweapon
+- `doNotDamageOwner` | CheckBox | bulletweapon,projectileweapon,grenadeweapon,turretweapon
+- `doNotReflectImpactFX` | CheckBox | bulletweapon
+- `drawOffhandModelInHand` | CheckBox | grenadeweapon
+- `dtpOfsF` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `dtpOfsR` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `dtpOfsU` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `dtpRotP` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `dtpRotR` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `dtpRotY` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `dtpScale` | Float | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `DualMag` | CheckBox | bulletweapon
+- `dualRenderADS` | CheckBox | bulletweapon
+- `enhanced` | CheckBox | dualwieldweapon
+- `explodeWhenStationary` | CheckBox | grenadeweapon
+- `fDynamicLadderSightADSDistanceFromCamera` | Float | projectileweapon
+- `fDynamicLadderSightDefaultOffset` | Float | projectileweapon
+- `fDynamicLadderSightMinPitchClamp` | Float | projectileweapon
+- `fictionname` | String | bulletweapon
+- `fireDelayAnimLeft` | AssetCombo | dualwieldweapon,dualwieldprojectileweapon
+- `fireTypeString` | String | bulletweapon,projectileweapon,gasweapon
+- `forceDamageShellshockAndRumble` | CheckBox | projectileweapon,dualwieldprojectileweapon
+- `freezeMovementWhenFiring` | CheckBox | grenadeweapon
+- `fuelTankWeapon` | CheckBox | gasweapon
+- `fullMetalJacket` | CheckBox | dualwieldweapon
+- `grabarc` | Int | turretweapon
+- `grappleMagnetTetherHorzAng` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `grappleMagnetTetherVertAng` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `grappleReelInAccelTime` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `grappleReelInDecelTime` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `grappleReelOutSpeed` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `grappleWeaponHoldTrigger` | CheckBox | projectileweapon
+- `grenadeUseRigidBodyPhysics` | CheckBox | grenadeweapon
+- `hackerTriggerOriginTag` | String | grenadeweapon
+- `handModel` | AssetCombo | bulletweapon,projectileweapon,grenadeweapon,meleeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `hasDetonator` | CheckBox | projectileweapon,grenadeweapon
+- `hideThirdPerson` | CheckBox | grenadeweapon
+- `hipDofEnd` | Float | gasweapon
+- `hipDofStart` | Float | gasweapon
+- `hipReticleSidePos` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `holdFireAnimLeft` | AssetCombo | dualwieldweapon
+- `holdFireCancelAnimLeft` | AssetCombo | dualwieldweapon
+- `holdFireLoopAnimLeft` | AssetCombo | dualwieldweapon
+- `hollowPoint` | CheckBox | dualwieldweapon
+- `horTurnSpeed` | Int | turretweapon
+- `iCanDoQuickToss` | CheckBox | grenadeweapon
+- `ignoreAttachments` | CheckBox | bulletweapon,projectileweapon
+- `introFireLength` | Int | bulletweapon,projectileweapon,gasweapon,dualwieldprojectileweapon
+- `isCameraSensor` | Int | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `isHandModelOverridable` | CheckBox | projectileweapon,gasweapon,dualwieldprojectileweapon
+- `knockbackScaler` | Float | meleeweapon
+- `laserSight` | CheckBox | bulletweapon
+- `leftArc` | Int | turretweapon
+- `luigiLockOnWidget` | String | projectileweapon,turretweapon
+- `maxDist` | Float | bulletweapon,projectileweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `maxHorTurnSpeed` | Float | bulletweapon,projectileweapon,dualwieldprojectileweapon,turretweapon
+- `maxVertTurnSpeed` | Float | bulletweapon,projectileweapon,dualwieldprojectileweapon,turretweapon
+- `meleeAltAnim` | AssetCombo | projectileweapon,grenadeweapon,gasweapon
+- `meleeAltAnimTime` | Float | bulletweapon,projectileweapon,grenadeweapon,gasweapon
+- `meleeAltTime` | Float | projectileweapon,grenadeweapon,gasweapon
+- `meleeAmmoJukeOnly` | CheckBox | bulletweapon
+- `MeleeCanAssassinate` | CheckBox | bulletweapon
+- `meleeChainStrike0` | AssetCombo | projectileweapon,gasweapon
+- `meleeChainStrike1` | AssetCombo | projectileweapon,gasweapon
+- `meleeChainStrike2` | AssetCombo | projectileweapon,gasweapon
+- `meleeChainStrikeFinish` | AssetCombo | bulletweapon
+- `meleeChainStrikeFinishClose` | AssetCombo | bulletweapon
+- `meleeChainStrikeFinishLoop` | AssetCombo | bulletweapon
+- `meleeChainStrikeLeft` | AssetCombo | bulletweapon
+- `meleeChainStrikeLoop` | AssetCombo | bulletweapon
+- `meleeChainStrikeRight` | AssetCombo | bulletweapon
+- `meleeChargeAltAnim` | AssetCombo | projectileweapon,grenadeweapon,gasweapon
+- `meleeChargeAltTime` | Float | projectileweapon,grenadeweapon,gasweapon
+- `meleeJukeGroundOnly` | CheckBox | bulletweapon
+- `meleeJukeIgnoreActors` | CheckBox | bulletweapon,projectileweapon
+- `minHorTurnSpeed` | Int | turretweapon
+- `minPlayerDamage` | Int | turretweapon
+- `minVertTurnSpeed` | Int | turretweapon
+- `modeIcon` | AssetCombo | gasweapon
+- `modeName` | String | bulletweapon,projectileweapon,grenadeweapon,gasweapon,dualwieldweapon,dualwieldprojectileweapon
+- `mods` | Text | bulletweapon,projectileweapon,dualwieldweapon
+- `mountableWeapon` | CheckBox | bulletweapon,dualwieldweapon
+- `multishotBasePlayerDamage` | Int | bulletweapon,dualwieldweapon
+- `noADSLockOnCheck` | CheckBox | bulletweapon,grenadeweapon,turretweapon
+- `noAmmoOnDpadIcon` | CheckBox | bulletweapon,projectileweapon,gasweapon
+- `noMeleeHint` | CheckBox | bulletweapon
+- `noPing` | CheckBox | projectileweapon,grenadeweapon,turretweapon
+- `overheatDial` | CheckBox | bulletweapon
+- `overheatWeapon` | CheckBox | bulletweapon,projectileweapon,grenadeweapon,gasweapon,turretweapon
+- `pivotCurveStartDist` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `pivotTargetAttractMax` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `pivotTargetAttractMaxAng` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `pivotTargetAttractMin` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `pivotTargetAttractMinAng` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `playerSpread` | Float | turretweapon
+- `playerTurretAnims` | AssetCombo | turretweapon
+- `projDudEffect` | Path | projectileweapon,turretweapon
+- `projectileBlue` | Float | dualwieldprojectileweapon
+- `projectileDLight` | Int | dualwieldprojectileweapon
+- `projectileGreen` | Float | dualwieldprojectileweapon
+- `projectileRed` | Float | dualwieldprojectileweapon
+- `projectileRepulsedSpeed` | Int | projectileweapon,turretweapon
+- `projectileTrail` | String | turretweapon
+- `projIgnitionDelay` | Int | projectileweapon,dualwieldprojectileweapon,turretweapon
+- `projImpactExplodeNoSentients` | CheckBox | grenadeweapon
+- `proneMountedWeapdef` | String | bulletweapon,dualwieldweapon
+- `proximityAlarmActivationDelay` | Float | grenadeweapon
+- `proximityAlarmInnerRadius` | Int | grenadeweapon
+- `proximityAlarmOuterRadius` | Int | grenadeweapon
+- `rapidFire` | CheckBox | dualwieldweapon
+- `reloadShowRocketTime` | Float | projectileweapon,dualwieldprojectileweapon
+- `reloadWhileAds` | CheckBox | projectileweapon
+- `requireLockonToFire` | CheckBox | bulletweapon,projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `reticleWidget` | String | bulletweapon,projectileweapon
+- `retrievable` | CheckBox | projectileweapon,grenadeweapon,dualwieldprojectileweapon
+- `rightArc` | Int | turretweapon
+- `robotechFrequency` | Float | projectileweapon,turretweapon
+- `robotechMaxPitch` | Float | projectileweapon,turretweapon
+- `robotechMaxYaw` | Float | projectileweapon,turretweapon
+- `robotechVarianceFrequency` | Float | projectileweapon,turretweapon
+- `robotechVariancePitch` | Float | projectileweapon,turretweapon
+- `robotechVarianceYaw` | Float | projectileweapon,turretweapon
+- `scanAccel` | Float | turretweapon
+- `scanPauseTime` | Float | turretweapon
+- `scanSpeed` | Float | turretweapon
+- `script` | String | turretweapon
+- `semiAuto` | CheckBox | gasweapon
+- `sharedAmmoCapName` | String | grenadeweapon
+- `showBallisticPrediction` | CheckBox | projectileweapon
+- `showBallisticPredictionWhenAds` | CheckBox | projectileweapon
+- `slowdownAimRange` | Float | gasweapon
+- `slowdownAimRangeAds` | Float | gasweapon
+- `spawnInfluencer` | String | grenadeweapon
+- `standMountedWeapdef` | String | bulletweapon,dualwieldweapon
+- `swimCombatFireLeft` | AssetCombo | dualwieldweapon,dualwieldprojectileweapon
+- `throwBackType` | String | grenadeweapon
+- `timeToAccelerate` | Float | projectileweapon,turretweapon
+- `topArc` | Int | turretweapon
+- `totalCoverageDuration` | Float | grenadeweapon
+- `totalCoverageFadeInTime` | Float | grenadeweapon
+- `totalCoverageFadeOutTime` | Float | grenadeweapon
+- `totalCoverageMaxRadius` | Int | grenadeweapon
+- `turretApplyRestPitch` | CheckBox | turretweapon
+- `turretApplyRestYaw` | CheckBox | turretweapon
+- `tvguided` | CheckBox | bulletweapon,turretweapon
+- `twoHanded` | Int | bulletweapon,dualwieldweapon
+- `underwaterExplosionSurfaceFXDepth#` | Int | projectileweapon,grenadeweapon
+- `useAltTagFlash` | CheckBox | bulletweapon,projectileweapon,gasweapon,dualwieldprojectileweapon
+- `useDroppedModelAsStowed` | CheckBox | bulletweapon,projectileweapon,dualwieldweapon,dualwieldprojectileweapon
+- `useOnlyAltWeaoponHideTagsInAltMode` | CheckBox | projectileweapon
+- `vertTurnSpeed` | Int | turretweapon
+- `visiblityControlledByNotetrack` | CheckBox | grenadeweapon
+- `waterSwellRadiusScale` | Float | bulletweapon
+- `whizbyRange` | Float | projectileweapon,grenadeweapon,dualwieldprojectileweapon,turretweapon
+- `worldClipDropEffect` | Path | bulletweapon,projectileweapon,gasweapon,dualwieldweapon
+
+
+---
+
+# BO4 -> BO3 attachmentunique GDT keys still unmapped (Core\Bo4AttachmentUniques.cs, 2026-10-20)
+
+Same rule: delete a line when its key gets mapped. Layout notes are in the file's header comment.
+
+## AU-A. Located, not written (BO3 key unsure)
+
+- `attachment0_/1_CosmeticVariantOverride` | AssetCombo | no pointer found in the model set (BO4 attachmentcosmeticvariant pool not traced)
+- `tracerType` / `enemyTracerType` | AssetCombo | +0x7c0 / +0x7d0 / +0x7d8 are impact FX tables (pool 36: knife_large_enter, rocket_explosion_lg, bullet_*_exit), no tracer pointer seen
+- `stickiness` | Combo | +0x904 = 7 on every AU (sentinel / enum count?) - left at the .awi default
+
+## AU-B. Not located yet
+
+- `firstRaiseTime` `altRaiseTime` `altDropTime` `adsAltRaiseTime` `adsAltDropTime` | Float | ms ints near +0x454..+0x47c? (+0x454.. look like BO4 reload time overrides: speed reloader 1400 / 2300, adsreload 1920 / 2800 / 1320 / 1360)
+- `adsOverlayShader` `adsOverlayShaderLowRes` `adsOverlayReticle` | probably +0x440 / +0x448 / +0x450 (always 0 in the loaded AUs)
+- `DualWieldWeapon` | String | +0x88..+0xa0 always 0
+- `explodeWhenStationary` `lockonspeed` `lockOnMaxRange` `lockOnMaxRangeNoLineOfSight` `fuseTime` `explosionRadius` `explosionRadiusMultiplier` `proximityDetonation` `proximityAlarmInnerRadius` `proximityAlarmOuterRadius` `proximityAlarmActivationDelay` `chainEventRadius` `chainEventTime` `chainEventMax` `multiDetonation` `multiDetonationFragmentSpeed` `curveballForce` `curveballMaxRadius` | +0x914..+0x95c (-1 / 0xfffffc18 sentinels on almost every AU; minigun rf 250 / 200 at +0x920, fastlockon 350 at +0x958) - order not pinned
+- gadget block `movement_multiplier` `sprint_multiplier` `flicker_on_*` (4) `power_*` (17) `pulse_*` (6) | not located (BO3 defaults -1 kept)
+
+## AU-C. Anim overrides - BO4 AUs carry no xanims
+
+- idleAnim emptyIdleAnim fireIntroAnim fireAnim fireDelayAnim lastShotAnim holdFireAnim rechamberAnim reloadAnim reloadEmptyAnim reloadStartAnim reloadEndAnim reloadQuickAnim reloadQuickEmptyAnim raiseAnim dropAnim firstRaiseAnim altRaiseAnim altDropAnim adsAltRaiseAnim adsAltDropAnim quickRaiseAnim quickDropAnim emptyRaiseAnim emptyDropAnim sprintInAnim sprintLoopAnim sprintOutAnim sprintInEmptyAnim sprintLoopEmptyAnim sprintOutEmptyAnim lowReadyInAnim lowReadyLoopAnim lowReadyOutAnim contFireInAnim contFireLoopAnim contFireOutAnim crawl*Anim (12) trm*Anim (7) adsFireAnim adsFireIntroAnim adsLastShotAnim adsRechamberAnim adsUpAnim adsDownAnim adsUpOtherScopeAnim walkAnim jumpAnim jumpLandAnim juke*Anim (8) fallAnim slide_* (4) leap_* (4) wallRun*Anim (3) doubleJump* (4) melee*Anim (16) swim* (22) cast* (4)
+  +0x410 (+0x418 = 398 entries of 3 variants) holds no xanim pointers on fastreload / extclip AUs - BO4 seems to swap anims elsewhere (weapon variants). Left at the .awi defaults (empty).
+
+## AU-D. BO4-only data with no BO3 key (written as comments)
+
+- +0x630 / +0x640 fireKillcamSound / Player, +0x680..+0x740 whizby / empty fire / spin / rotate sounds, +0x750 / +0x760 explode sounds
+- model set +0xe0 six floats, +0x3f0 model (ballistic knife extclip), +0x400 fx (flechette), +0x788 / +0x790 fx, +0x7e0 / +0x7e8 shell eject fx, +0x838 per-variant table, +0x858..+0x8b8 zoom / ADS values (20 / 24 pairs, reflex 6 / 20 / -2)
+applySpinPitch | bool | all (2026-11-03: +0x10c0 was wrong - 0 where BO3 has 1 on all 7 shared weapons; candidates 0x10e1 0x10e2 0x10f7 0x1173 0x1176 0x1191 0x11fa 0x1218-0x121d)

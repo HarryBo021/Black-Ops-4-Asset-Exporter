@@ -1,0 +1,485 @@
+﻿== lit_micro_tile_triple_mix: 357 materials, category Geometry
+  alphaRevealMap   ?:357
+  colorMap         ?:325  $white_diffuse:26  $color:3  $color_black_40:2  $black_color:1
+  colorMap00       ?:312  $identitynormalmap:34  $camo_base_detail:8  $normal:3
+  colorMap01       ?:298  $white_diffuse:55  $color:3  $black_color:1
+  colorMap02       ?:7
+  colorMap03       $black_specular:4
+  colorMap04       ?:315  $identitynormalmap:36  $camo_base_detail:5  $normal:1
+  colorMap05       ?:332  $white_diffuse:21  $color:4
+  colorMap06       ?:2
+  colorMap07       $black_specular:2
+  cosinePowerMap   ?:11
+  detailMap        ?:312  $identitynormalmap:31  $camo_base_normal:8  $normal:6
+  heatmap          $gray_32_one_channel:357
+  normalMap        ?:341  $normal:13  $identitynormalmap:3
+  occMap           $white_ao:178  ?:131  $occlusion:37  $occlusion_50:2
+  specColorMap     $black_specular:6  $specular_mask:4
+  e.g. mtl_p7_zm_ori_tomb_portal_01 (p7_fxanim_zm_ori_portal_mod.gdt)
+      alphaRevealMap = i_mtl_p7_zm_ori_tomb_portal_01_m
+      colorMap = i_t7_zm_isl_rock_carving_fingerprint_01_flat_c
+      colorMap00 = i_mtl_p7_shr_rock_set_01_n
+      colorMap01 = i_mtl_p7_shr_rock_set_01_c
+      colorMap04 = i_t7_micro_stone_sandstone_02_n
+      colorMap05 = i_t7_zm_isl_rock_cliff_flat_c
+      detailMap = i_p7_zm_ori_rock_cave_fingerprint_01_flat_n
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_p7_zm_ori_tomb_portal_01_n
+      occMap = $occlusion
+  varied settings: detailScaleX detailScaleY detail1ScaleX detail1ScaleY detail2ScaleX detail2ScaleY normalHeightScale glossRangeMin glossRangeMax uScale vScale detailScaleHeight detailScaleHeight1 glossRangeMin2 glossRangeMax2 uvRotationRate uvRotationRate1 useWorldOffsets1 useWorldOffsets2 detailScaleHeight2 glossRangeMin3 glossRangeMax3 uvRotationRate2 useWorldOffsets3 adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll
+== lit_micro_tile_triple_mix_advanced: 582 materials, category Geometry Advanced
+  alphaRevealMap   ?:582
+  colorMap         ?:340  $black_color:189  $white_diffuse:51  $color:2
+  colorMap00       ?:467  $identitynormalmap:73  $camo_base_detail:28  $normal:14
+  colorMap01       ?:457  $black_color:76  $white_diffuse:45  $color:2  $color_black_40:2
+  colorMap02       ?:461  $white_gloss:96  $gray:14  $black_gloss:5  $gloss:4
+  colorMap03       $black_specular:305  ?:106  $spec_simple:81  $white_specular:49  $specular_mask:41
+  colorMap04       ?:468  $identitynormalmap:71  $camo_base_detail:23  $normal:20
+  colorMap05       ?:478  $white_diffuse:64  $black_color:37  $color:2  $gray_color:1
+  colorMap07       $black_specular:301  $spec_simple:157  $white_specular:91  ?:21  $specular_mask:12
+  cosinePowerMap   ?:514  $white_gloss:64  $gray:2  $black:1  $gloss:1
+  detailMap        ?:491  $identitynormalmap:56  $camo_base_normal:21  $normal:14
+  heatmap          $gray_32_one_channel:582
+  normalMap        ?:569  $normal:12  $identitynormalmap:1
+  occMap           ?:420  $occlusion:101  $white_ao:61
+  specColorMap     $black_specular:212  $white_specular:140  $spec_simple:90  ?:86  $specular_mask:54
+  e.g. mtl_p7_spa_fueling_dock_part_2 (p7_mp_aerospace.gdt)
+      alphaRevealMap = i_p7_spa_fueling_dock_part_2_m
+      colorMap = $black_color
+      colorMap00 = $normal
+      colorMap01 = i_t7_micro_plaster_smooth_dirty_01_c
+      colorMap02 = i_t7_micro_grunge_rust_02_g
+      colorMap03 = $black_specular
+      colorMap04 = i_t7_micro_metal_cast_iron_01_n
+      colorMap05 = i_t7_metal_painted_clean_white_c
+      colorMap07 = $black_specular
+      cosinePowerMap = i_t7_micro_metal_bare_worn_01_g
+      detailMap = i_t7_micro_metal_bare_scuffed_01_n
+      heatmap = $gray_32_one_channel
+      normalMap = i_p7_spa_fueling_dock_part_2_n
+      occMap = i_p7_spa_fueling_dock_part_2_o
+      specColorMap = i_t7_micro_metal_bare_01_s
+  varied settings: detailScaleX detailScaleY detail1ScaleX detail1ScaleY detail2ScaleX detail2ScaleY normalHeightScale glossRangeMin detailScaleHeight detailScaleHeight1 glossRangeMin2 glossRangeMax2 uvRotationRate uvRotationRate1 useWorldOffsets1 useWorldOffsets2 detailScaleHeight2 glossRangeMin3 glossRangeMax3 uvRotationRate2 useWorldOffsets3 adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize
+== lit_micro_tile_triple_mix_levels_advanced: 18 materials, category Geometry Advanced
+  alphaRevealMap   ?:18
+  colorMap         ?:13  $black_color:5
+  colorMap00       ?:18
+  colorMap01       ?:11  $black_color:7
+  colorMap02       ?:17  $gloss:1
+  colorMap03       $spec_simple:11  $specular_mask:5  ?:2
+  colorMap04       ?:18
+  colorMap05       ?:17  $black_color:1
+  colorMap07       $spec_simple:17  ?:1
+  cosinePowerMap   ?:18
+  detailMap        ?:18
+  heatmap          $gray_32_one_channel:18
+  normalMap        ?:18
+  occMap           ?:17  $white_ao:1
+  specColorMap     $spec_simple:11  ?:4  $specular_mask:3
+  e.g. mtl_veh_t7_dlc_mech_tank_tread (p7_mp_arena.gdt)
+      alphaRevealMap = i_mtl_veh_t7_dlc_mech_tank_tread_multi_m
+      colorMap = i_t7_plastic_base_clean_c
+      colorMap00 = i_t7_micro_metal_rust_02_n
+      colorMap01 = i_t7_micro_metal_rust_02_c
+      colorMap02 = i_t7_micro_metal_rust_02_g
+      colorMap03 = $spec_simple
+      colorMap04 = i_t7_metal_worn_galvanized_n
+      colorMap05 = $black_color
+      colorMap07 = i_t7_metal_worn_steel_base_s
+      cosinePowerMap = i_t7_plastic_base_clean_g
+      detailMap = i_t7_metal_heavy_painted_01_n
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_veh_t7_dlc_mech_tank_tread_n
+      occMap = i_mtl_veh_t7_dlc_mech_tank_tread_o
+      specColorMap = i_t7_metal_heavy_painted_01_s
+  varied settings: detailScaleX detailScaleY detail1ScaleX detail1ScaleY detail2ScaleX detail2ScaleY specColorTint glossRangeMin glossRangeMax uScale detailScaleHeight detailScaleHeight1 colorTint colorTint1 glossRangeMin2 glossRangeMax2 uvRotationRate1 useWorldOffsets1 useWorldOffsets2 detailScaleHeight2 colorTint2 glossRangeMin3 glossRangeMax3 useWorldOffsets3 specColorTint1 colorTint3 levelsInputMin levelsOutputMax levelsInputMin1 levelsInputMax1 levelsOutputMax1
+== lit_micro_tile_blend: 2335 materials, category Geometry,Geometry Plus
+  alphaRevealMap   ?:2267  $white_reveal:27  $black_reveal:20  $reveal:12  $half_reveal:5
+  colorMap         ?:2085  $white_diffuse:159  $color:83  $gray_color:6  $color_black_40:1
+  colorMap00       ?:2027  $normal:208  $identitynormalmap:99  $camo_base_detail:1
+  colorMap01       ?:2052  $white_diffuse:164  $color:89  $gray_color:15  $color_black_40:7
+  colorMap02       ?:32
+  colorMap03       ?:22  $white_specular:4  $specular_mask:2
+  colorMap04       ?:4
+  colorMap05       ?:4
+  cosinePowerMap   ?:34
+  detailMap        ?:2024  $normal:178  $identitynormalmap:131  $camo_base_detail:2
+  heatmap          $gray_32_one_channel:2325
+  normalMap        ?:2076  $normal:180  $identitynormalmap:76  $camo_base_detail:2  $camo_base_normal:1
+  occMap           ?:2  $occlusion:1
+  specColorMap     ?:27  $spec_simple:3  $white_specular:2
+  e.g. mtl_p7_zur_coalescence_root_heart (p7_coalescence_fxanim.gdt)
+      alphaRevealMap = i_mtl_p7_zur_coalescence_root_heart_m
+      colorMap = i_t7_micro_plastic_rough_02_c
+      colorMap00 = i_t7_micro_plastic_rough_02_n
+      colorMap01 = i_t7_micro_plastic_rough_02_c
+      detailMap = i_t7_micro_plastic_rough_02_n
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_p7_zur_coalescence_root_heart_n
+  varied settings: normalHeightScale glossRangeMin uScale vScale detailScaleHeight detailScaleHeight1 glossRangeMin2 uvRotationRate uvRotationRate1 useWorldOffsets1 useWorldOffsets2 adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY
+== lit_micro_tile_blend_advanced: 3214 materials, category Geometry Advanced
+  alphaRevealMap   ?:3111  $black_reveal:32  $half_reveal:19  $reveal:12  $white_reveal:9
+  colorMap         ?:1644  $black_color:1237  $white_diffuse:197  $color:114  $gray_color:12
+  colorMap00       ?:2443  $normal:616  $identitynormalmap:142  $camo_base_detail:8  $camo_base_normal:3
+  colorMap01       ?:1622  $black_color:1127  $white_diffuse:294  $color:133  $color_black_40:20
+  colorMap02       ?:2365  $white_gloss:448  $black_gloss:164  $gloss:127  $black:63
+  colorMap03       $white_specular:1301  $black_specular:760  ?:686  $spec_simple:258  $specular_mask:183
+  colorMap04       ?:4
+  colorMap05       ?:4
+  colorMap06       ?:1
+  colorMap07       ?:1
+  cosinePowerMap   ?:2780  $white_gloss:320  $gray:48  $gloss:30  $black_gloss:22
+  detailMap        ?:2426  $normal:604  $identitynormalmap:163  $camo_base_normal:14  $camo_base_detail:4
+  heatmap          $gray_32_one_channel:3108
+  normalMap        ?:2730  $normal:393  $identitynormalmap:70  $camo_base_detail:21
+  occMap           $white_ao:1333  $occlusion:1005  ?:731  $occlusion_50:91
+  specColorMap     $white_specular:1186  $black_specular:809  ?:805  $spec_simple:244  $specular_mask:148
+  e.g. mtl_p7_zm_vending_champagne_blast_metal (champagne_blast.gdt)
+      alphaRevealMap = i_mtl_p7_zm_vending_champagne_blast_metal_m
+      colorMap = $black_color
+      colorMap00 = i_t7_micro_metal_rust_01_n
+      colorMap01 = i_t7_micro_metal_rust_01_c
+      colorMap03 = $spec_simple
+      cosinePowerMap = i_t7_micro_metal_bare_scuffed_01_g
+      normalMap = i_mtl_p7_zm_vending_champagne_blast_metal_n
+      occMap = i_mtl_p7_zm_vending_champagne_blast_metal_o
+      specColorMap = $white_specular
+  varied settings: adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint2 colorTint3 colorTint4 colorWriteAlpha colorWriteBlue colorWriteGreen colorWriteRed
+== lit_micro_tile_mix_reveal: 1 materials, category Geometry
+  alphaRevealMap   ?:1
+  colorMap         ?:1
+  colorMap00       ?:1
+  colorMap01       ?:1
+  detailMap        ?:1
+  heatmap          $gray_32_one_channel:1
+  normalMap        ?:1
+  e.g. t7_jun_stone_wall (p7_zm_tomb.gdt)
+      alphaRevealMap = i_t7_micro_stone_mixed_04_r
+      colorMap = i_t7_decal_damage_plaster_tile_01_c
+      colorMap00 = i_mtl_p7_barrier_block_concrete_02_n
+      colorMap01 = i_t7_micro_stone_granite_c
+      detailMap = i_mtl_p7_barrier_block_concrete_02_n
+      heatmap = $gray_32_one_channel
+      normalMap = i_t7_jun_wall_stone_n
+  varied settings: 
+== lit_micro_tile_mix_reveal_advanced: 48 materials, category Geometry Advanced
+  alphaRevealMap   ?:46  $half_reveal:2
+  colorMap         ?:33  $white_diffuse:9  $black_color:6
+  colorMap00       ?:43  $normal:5
+  colorMap01       ?:45  $black_color:3
+  colorMap02       ?:45  $white_gloss:2  $black_gloss:1
+  colorMap03       $spec_simple:42  ?:3  $specular_mask:2  $black_specular:1
+  cosinePowerMap   ?:48
+  detailMap        ?:48
+  heatmap          $gray_32_one_channel:48
+  normalMap        ?:42  $normal:3  $identitynormalmap:3
+  occMap           $occlusion:33  $white_ao:10  ?:5
+  specColorMap     $spec_simple:28  $white_specular:9  $specular_mask:6  ?:5
+  e.g. mtl_veh_t7_dlc_mech_tank_ylw_mix_rust2 (p7_mp_arena.gdt)
+      alphaRevealMap = i_t7_decal_grunge_dirt_wall_01_r
+      colorMap = i_t7_micro_paint_01_c
+      colorMap00 = i_t7_micro_metal_cast_iron_n
+      colorMap01 = i_t7_micro_metal_rust_c
+      colorMap02 = i_t7_micro_metal_rust_01_g
+      colorMap03 = $spec_simple
+      cosinePowerMap = i_veh_t7_detail_char_01_g
+      detailMap = i_t7_micro_paint_distressed_n
+      heatmap = $gray_32_one_channel
+      normalMap = i_gph_t7_metal_painted_blk02_n
+      occMap = $occlusion
+      specColorMap = $spec_simple
+  varied settings: detailScaleX detailScaleY detail1ScaleX detail1ScaleY specColorTint normalHeightScale glossRangeMin glossRangeMax alphaRevealSoftEdge alphaRevealRamp detailScaleHeight detailScaleHeight1 colorTint colorTint1 glossRangeMin2 glossRangeMax2 uvRotationRate1 useWorldOffsets1 useWorldOffsets2 specColorTint1 adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale
+== lit_micro_tiled_macro_color: 9 materials, category Geometry
+  colorMap         $color:8  ?:1
+  colorMap00       ?:9
+  detailMap        ?:8  $normal:1
+  heatmap          $gray_32_one_channel:9
+  normalMap        ?:9
+  e.g. mtl_veh_t7_dlc_banzai_hauler_light_01 (p7_mp_banzai.gdt)
+      colorMap = i_t7_micro_metal_painted_02_c
+      colorMap00 = i_mtl_veh_t7_dlc_banzai_hauler_light_01_c
+      detailMap = $normal
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_veh_t7_dlc_banzai_hauler_light_01_n
+  varied settings: detailScaleX detailScaleY glossRangeMax
+== lit_micro_tiled_macro_color_advanced: 1 materials, category Geometry Advanced
+  colorMap         ?:1
+  colorMap00       ?:1
+  cosinePowerMap   ?:1
+  detailMap        $normal:1
+  heatmap          $gray_32_one_channel:1
+  normalMap        ?:1
+  occMap           ?:1
+  specColorMap     $specular_mask:1
+  e.g. mtl_p7_grate_metal_floor_bronze_rust (p7_mp_shrine.gdt)
+      colorMap = i_t7_micro_metal_rust_c
+      colorMap00 = i_t7_metal_rust_03_c
+      cosinePowerMap = i_t7_metal_worn_copper_base_g
+      detailMap = $normal
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_p7_grate_metal_floor_bronze_n
+      occMap = i_mtl_p7_grate_metal_floor_bronze_o
+      specColorMap = $specular_mask
+  varied settings: 
+== lit_transition: 86 materials, category Transition
+  colorMap         ?:86
+  cosinePowerMap   ?:85  $white_gloss:1
+  heatmap          $gray_32_one_channel:78  ?:7  $gray_one_channel:1
+  normalMap        ?:86
+  occMap           ?:37  $occlusion:27  $white_ao:22
+  e.g. mtl_c_test_decayedman_skel_2 (p7_zm_castle.gdt)
+      colorMap = i_c_test_decayed_man_skeleton2_1_c
+      cosinePowerMap = i_c_test_decayed_man_skeleton2_g
+      heatmap = $gray_32_one_channel
+      normalMap = i_c_test_decayed_man_skeleton2_n
+      occMap = $white_ao
+  varied settings: transGlossMap transColorMap transRevealMap transNormalMap colorTint glossRangeMin glossRangeMax alphaRevealSoftEdge transScaleX transScaleY
+== lit_transition_fullspec: 8 materials, category Transition
+  colorMap         ?:7  $black_color:1
+  cosinePowerMap   ?:8
+  heatmap          $gray_32_one_channel:6  $gray_one_channel:1  ?:1
+  normalMap        ?:8
+  occMap           ?:7  $white_ao:1
+  specColorMap     $specular:6  ?:2
+  e.g. mtl_c_zom_dlc4_zombie_fedora_skin2 (t7_characters.gdt)
+      colorMap = i_c_zom_zod_zombie_fedora_cin_c
+      cosinePowerMap = i_c_zom_dlc4_zombie_fedora_g
+      heatmap = $gray_32_one_channel
+      normalMap = i_c_zom_zod_zombie_fedora_cin_n
+      occMap = i_c_zom_zod_zombie_fedora_o
+      specColorMap = $specular
+  varied settings: transRevealMap colorTint glossRangeMin glossRangeMax alphaRevealSoftEdge transScaleX transScaleY
+== lit_transition_advanced: 7 materials, category Transition
+  colorMap         ?:7
+  cosinePowerMap   ?:7
+  heatmap          $gray_32_one_channel:4  ?:3
+  normalMap        ?:7
+  occMap           ?:7
+  specColorMap     ?:7
+  e.g. c_54i_cqb_exo_fe (t7_characters.gdt)
+      colorMap = i_c_54i_cqb_exo_fe_c
+      cosinePowerMap = i_c_54i_assault_exo_g
+      heatmap = i_c_char_gear_dark_gray_ir
+      normalMap = i_c_54i_assault_exo_n
+      occMap = i_c_54i_cqb_exo_ao
+      specColorMap = i_c_54i_assault_exo_s
+  varied settings: transRevealMap specColorTint glossRangeMin glossRangeMax alphaRevealSoftEdge transScaleX transScaleY
+== skin_transition: 7 materials, category Transition
+  colorMap         ?:7
+  cosinePowerMap   ?:6  $white_gloss:1
+  detailMap        ?:4  $identitynormalmap:3
+  heatmap          ?:5  $gray_32_one_channel:2
+  normalMap        ?:7
+  occMap           $white_ao:4  $occlusion:2  ?:1
+  specColorMap     ?:4  $white_thickness:3
+  e.g. mtl_c_gen_arm_short_skin_african (t7_characters.gdt)
+      colorMap = i_c_gen_arm_short_skin_african_c
+      cosinePowerMap = i_c_gen_arm_short_skin_g
+      detailMap = skin_noise_detail
+      heatmap = $gray_32_one_channel
+      normalMap = i_c_gen_arm_short_skin_n
+      occMap = $occlusion
+      specColorMap = $white_thickness
+  varied settings: transRevealMap detailScaleX detailScaleY glossRangeMax alphaRevealSoftEdge transScaleX transScaleY
+== skin_transition_melt: 1 materials, category Transition
+  colorMap         ?:1
+  colorMap13       ?:1
+  colorMap14       ?:1
+  cosinePowerMap   ?:1
+  detailMap        ?:1
+  heatmap          $gray_32_one_channel:1
+  normalMap        ?:1
+  occMap           ?:1
+  specColorMap     ?:1
+  e.g. mtl_c_hro_goh_xiulan_base_head_burn (t7_characters.gdt)
+      colorMap = i_c_hro_goh_xiulan_base_head_c
+      colorMap13 = i_c_hro_goh_xiulan_base_head_burn_r
+      colorMap14 = i_c_hro_goh_xiulan_base_head_burn_n
+      cosinePowerMap = i_c_hro_goh_xiulan_base_head_g
+      detailMap = skin_noise_detail
+      heatmap = $gray_32_one_channel
+      normalMap = i_c_hro_goh_xiulan_base_head_n
+      occMap = i_c_hro_goh_xiulan_base_head_o
+      specColorMap = i_c_hro_goh_xiulan_base_head_t
+  varied settings: 
+== lit_transparent_reveal: 45 materials, category Geometry
+  alphaRevealMap   ?:40  $white_reveal:4
+  colorMap         ?:37  $snow:2  $color_black_40:2  $white_diffuse:2  $color:1
+  colorMap00       $white_reveal:15  $reveal:4
+  cosinePowerMap   ?:23
+  heatmap          $gray_32_one_channel:19
+  normalMap        $identitynormalmap:23  ?:13  $normal:8
+  e.g. t7_mud_sludge_wet_02_blend__hb21__ (material_assets.gdt)
+      alphaRevealMap = i_t7_mud_sludge_wet_02_r
+      colorMap = i_t7_mud_sludge_wet_02_c
+      colorMap00 = $white_reveal
+      heatmap = $gray_32_one_channel
+      normalMap = i_t7_mud_sludge_wet_02_n
+  varied settings: alphaRevealRamp alphaRevealSoftEdge colorTint glossRangeMax glossRangeMin normalHeightScale revealScaleX revealScaleY adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint1
+== lit_transparent_reveal_advanced: 2 materials, category Geometry Advanced
+  alphaRevealMap   ?:1  $reveal:1
+  colorMap         ?:1  $black_color:1
+  colorMap00       $white_reveal:1  $reveal:1
+  cosinePowerMap   ?:1  $white_gloss:1
+  heatmap          $gray_32_one_channel:2
+  normalMap        ?:1  $normal:1
+  occMap           $white_ao:2
+  specColorMap     $spec_simple:1  $white_specular:1
+  e.g. mtl_veh_t7_mphd_forklift_screen (p7_zm_cosmodrome.gdt)
+      alphaRevealMap = i_mtl_veh_t7_dlc_pattern_perforated_holes_02_r
+      colorMap = i_t7_decal_grunge_rust_02_c
+      colorMap00 = $white_reveal
+      cosinePowerMap = i_t7_decal_signage_cai_military_gloss_g
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_veh_t7_dlc_pattern_perforated_holes_02_n
+      occMap = $white_ao
+      specColorMap = $spec_simple
+  varied settings: alphaRevealSoftEdge alphaRevealRamp colorTint specColorTint glossRangeMax adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint1 colorTint2 colorTint3 colorTint4
+== lit_alphatest_reveal: 6 materials, category Geometry
+  alphaRevealMap   $white_reveal:3  ?:3
+  colorMap         ?:6
+  colorMap00       $white_reveal:4
+  cosinePowerMap   $black:1
+  heatmap          $gray_32_one_channel:5
+  normalMap        ?:2  $normal:2  $identitynormalmap:1  $camo_base_detail:1
+  e.g. mtl_fx_decal_burnt_paper (fx_decal_burnt_paper.gdt)
+      alphaRevealMap = $white_reveal
+      colorMap = fx_decal_burnt_paper_c
+      heatmap = $gray_32_one_channel
+      normalMap = $identitynormalmap
+  varied settings: alphaRevealRamp alphaRevealSoftEdge colorTint glossRangeMax glossRangeMin glossSurfaceType matError
+== lit_emissive_scroll_3layer: 30 materials, category Geometry
+  colorMap         $black_color:17  $blacktransparent_color:8  $color_black_40:2  ?:2  $white_diffuse:1
+  colorMap00       ?:29  $white_diffuse:1
+  colorMap01       ?:30
+  colorMap02       ?:29  $blacktransparent_color:1
+  colorMap03       ?:1
+  colorMap11       ?:1
+  heatmap          $gray_32_one_channel:30
+  normalMap        $normal:19  ?:8  $identitynormalmap:3
+  specColorMap     ?:1
+  e.g. t7_graphic_display_screen_default_01_mp (p7_core_frontend.gdt)
+      colorMap = $black_color
+      colorMap00 = i_t7_graphic_display_screen_default_02_c
+      colorMap01 = i_t7_graphic_display_screen_default_02_b_c
+      colorMap02 = i_t7_graphic_display_screen_default_02_a_c
+      heatmap = $gray_32_one_channel
+      normalMap = i_t7_micro_metal_grunge_scratch_fine_01_n
+  varied settings: flickerLookupMap colorTint normalHeightScale glossRangeMin glossRangeMax rowCount columnCount imageTime uvScrollAngle uvRotationRate flagRipple1ScrollU flagRipple1ScrollV detailScaleX detailScaleY uScroll vScroll zoomMin zoomMax zoomRate detailScaleHeight clampU clampV flickerSeedU flickerSeedV flickerSpeed flickerMin flickerPower colorTint1 scaleRGB uvMotionToggle1 colorTint2 uvMotionToggle2 gCheckBox00 gCheckBox01 colorTint3 uvMotionToggle3 gCheckBox02 gCheckBox03 adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale
+== lit_emissive_scroll_3layer_advanced: 10 materials, category Geometry Advanced
+  colorMap         ?:7  $black_color:2  $gray_color:1
+  colorMap00       ?:10
+  colorMap01       ?:10
+  colorMap02       ?:10
+  cosinePowerMap   ?:7  $white_gloss:1
+  heatmap          $gray_32_one_channel:8
+  normalMap        ?:7  $camo_base_detail:2  $normal:1
+  occMap           ?:6  $occlusion:3  $white_ao:1
+  specColorMap     ?:7  $black_specular:1
+  e.g. mtl_wunderfizz_liquid (madgaz_wunderfizz.gdt)
+      colorMap = $black_color
+      colorMap00 = i_mtl_wunderfizz_liquid_c
+      colorMap01 = i_mtl_wunderfizz_bubbles_c
+      colorMap02 = i_mtl_wunderfizz_bubbles_c
+      normalMap = $camo_base_detail
+      occMap = $occlusion
+  varied settings: adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip camoMaskMap canShootClip caulk cinematicGamma cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint colorTint1 colorTint2 colorTint3 colorTint4 colorWriteAlpha colorWriteBlue colorWriteGreen
+== lit_emissive_transparent_scroll_3layer_advanced: 5 materials, category Geometry Advanced
+  colorMap         $black_color:3  ?:2
+  colorMap00       ?:5
+  colorMap01       ?:5
+  colorMap02       ?:5
+  colorMap05       $white_reveal:4  $half_reveal:1
+  colorMap11       $wetness_flow:2
+  cosinePowerMap   ?:5
+  heatmap          $gray_32_one_channel:5
+  normalMap        ?:5
+  occMap           $white_ao:4  ?:1
+  specColorMap     ?:5
+  e.g. mtl_t7_camo_loot_patricks_03 (t7_camos.gdt)
+      colorMap = i_t7_camo_loot_patricks_c
+      colorMap00 = i_wpn_t7_camo_obsidian_e
+      colorMap01 = i_wpn_t7_camo_zm_dlc2_pap02_e2
+      colorMap02 = i_t7_camo_loot_patricks_e
+      colorMap05 = $white_reveal
+      cosinePowerMap = i_t7_camo_loot_patricks_g
+      heatmap = $gray_32_one_channel
+      normalMap = i_t7_camo_loot_patricks_n
+      occMap = i_t7_camo_loot_patricks_o
+      specColorMap = i_t7_camo_loot_patricks_s
+  varied settings: flickerLookupMap colorTint specColorTint normalHeightScale glossRangeMin glossRangeMax rowCount columnCount imageTime uvScrollAngle uvRotationRate flagRipple1ScrollU flagRipple1ScrollV detailScaleX detailScaleY uScroll vScroll zoomMin zoomMax zoomRate detailScaleHeight flickerSeedU flickerSeedV flickerSpeed flickerMin flickerMax flickerPower useAsCamo colorTint1 scaleRGB uvMotionToggle1 colorTint2 uvMotionToggle2 colorTint3 uvMotionToggle3 adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll
+== lit_emissive_scroll: 286 materials, category Geometry,Geometry Advanced
+  colorMap         ?:130  $black_color:67  $white_diffuse:44  $color_black_40:25  $blacktransparent_color:15
+  colorMap00       ?:277  $white_diffuse:8  $gray_color:1
+  colorMap01       ?:4  $blacktransparent_color:1
+  colorMap02       ?:2  $white_reveal:2
+  colorMap03       ?:2
+  colorMap14       $white_reveal:3
+  cosinePowerMap   $white_gloss:6  ?:2
+  detailMap        ?:2
+  heatmap          $gray_32_one_channel:253  $gray_one_channel:18  ?:3
+  normalMap        $normal:124  ?:82  $identitynormalmap:72  $camo_base_detail:3  $wetness_ripples:2
+  occMap           $occlusion:4  ?:4
+  specColorMap     ?:8
+  e.g. xmaterial_70fc962662a5ede (jup_zm_machine_deadshot.gdt)
+      colorMap = $black_color
+      colorMap00 = i_ximage_5ae526f346759c1_c
+      heatmap = $gray_one_channel
+      normalMap = $normal
+  varied settings: adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip camoMaskMap canShootClip caulk cinematicGamma cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint2 colorTint3 colorTint4 colorWriteAlpha colorWriteBlue colorWriteGreen colorWriteRed columnCount
+== lit_fxanim_cracks: 24 materials, category Geometry
+  colorMap         ?:24
+  colorMap00       ?:24
+  colorMap01       ?:24
+  detailMap        $identitynormalmap:16  ?:8
+  heatmap          $gray_32_one_channel:24
+  normalMap        ?:22  $normal:1  $identitynormalmap:1
+  e.g. mtl_fxanim_gp_concrete_base_warm_weathered_crack (p7_cairo_lotus2_fxanim.gdt)
+      colorMap = i_t7_concrete_base_warm_weathered_c
+      colorMap00 = i_t7_damage_decal_cracks_02_c
+      colorMap01 = i_t7_damage_decal_cracks_02_n
+      detailMap = $identitynormalmap
+      heatmap = $gray_32_one_channel
+      normalMap = i_t7_concrete_base_warm_weathered_n
+  varied settings: detailScaleX detailScaleY alphaRevealSoftEdge alphaRevealRamp colorDetailScaleX colorDetailScaleY colorTint glossRangeMin glossRangeMax detailScaleHeight adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint2
+== lit_flag: 131 materials, category Geometry
+  colorMap         ?:131
+  colorMap00       $white_diffuse:72  ?:59
+  colorMap01       $identitynormalmap:131
+  colorMap02       $white_reveal:127  ?:4
+  detailMap        ?:82  $identitynormalmap:49
+  heatmap          $gray_32_one_channel:131
+  normalMap        ?:119  $identitynormalmap:11  $normal:1
+  e.g. mtl_p7_fxanim_cloth_drape_06_beige_striped_torn_flag (p7_cairo_lotus_fxanim.gdt)
+      colorMap = i_mtl_p7_cloth_drape_06_beige_striped_torn_c
+      colorMap00 = $white_diffuse
+      colorMap01 = $identitynormalmap
+      colorMap02 = $white_reveal
+      detailMap = $identitynormalmap
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_p7_cloth_drape_06_n
+  varied settings: flagSpeed flagPhase flagZ 0 detailScaleX detailScaleY colorDetailScaleX colorDetailScaleY colorTint colorTint1 normalHeightScale glossRangeMin glossRangeMax detailScaleHeight flagRipple1ScrollU flagRipple1ScrollV flagRipple2ScrollU flagRipple2ScrollV flagRippleScale adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll
+== lit_nocull: 50 materials, category Geometry
+  colorMap         $white_diffuse:27  ?:20  $color:3
+  heatmap          $gray_32_one_channel:50
+  normalMap        ?:46  $normal:2  $identitynormalmap:2
+  e.g. mtl_p7_cai_lotus_jumbled_electrical_wire_bundle_solid_orange (p7_cairo_lotus_fxanim.gdt)
+      colorMap = i_mtl_p7_cai_lotus_jumbled_electrical_wire_bundle_solid_c
+      heatmap = $gray_32_one_channel
+      normalMap = i_mtl_p7_cai_lotus_jumbled_electrical_wire_bundle_solid_n
+  varied settings: colorTint glossRangeMin glossRangeMax adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint1 colorTint2 colorTint3 colorTint4
+== lit_nocull_advanced: 4 materials, category Geometry Advanced
+  colorMap         $gray_color:2  ?:1  $black_color:1
+  cosinePowerMap   ?:4
+  heatmap          $gray_32_one_channel:3
+  normalMap        ?:2  $normal:2
+  occMap           $white_ao:2  ?:1  $occlusion:1
+  specColorMap     ?:4
+  e.g. cng_high_metal (compact_nuke_gun.gdt)
+      colorMap = i_mtl_cng_c
+      cosinePowerMap = i_mtl_cng_g
+      normalMap = i_mtl_cng_n
+      occMap = i_mtl_cng_o
+      specColorMap = i_mtl_cng_s
+  varied settings: adsZscaleOn aiClip aiSightClip alphaDissolveInt alphaDissolveMarginAbove alphaRevealRamp alphaRevealSoftEdge alphaTexture arabicUnsafe areaLight backlightScatterColor bulletClip canShootClip caulk cinematicGamma clampU clampV cloudDarkColor cloudLayer1Blend0 cloudLayer1Blend1 cloudLayer1Distance cloudLayer1Feather cloudLayer1Height cloudLayer1UScale cloudLayer1UScroll cloudLayer1VScale cloudLayer1VScroll cloudLayer2Blend0 cloudLayer2Blend1 cloudLayer2Distance cloudLayer2Feather cloudLayer2Height cloudLayer2UScale cloudLayer2UScroll cloudLayer2VScale cloudLayer2VScroll cloudLightColor cloudLiningColor cloudLiningSize cloudMask1UScale cloudMask1UScroll cloudMask1VScale cloudMask1VScroll cloudMask2UScale cloudMask2UScroll cloudMask2VScale cloudMask2VScroll colorDetailScaleX colorDetailScaleY colorObjMax colorObjMaxBaseBlend colorObjMin colorObjMinBaseBlend colorTint colorTint1 colorTint2 colorTint3 colorTint4 colorWriteAlpha colorWriteBlue
+

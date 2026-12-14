@@ -1,0 +1,11 @@
+# build output (the project's own; Tools/wolffzones/bin/wolffzones.exe is the shipped prebuilt loader and stays)
+/CordycepBO4AssetExporter/bin/
+/CordycepBO4AssetExporter/obj/
+.vs/
+*.user
+*.suo
+*.pdb
+# backups made while working
+*.bak*
+# exports
+exported_files/

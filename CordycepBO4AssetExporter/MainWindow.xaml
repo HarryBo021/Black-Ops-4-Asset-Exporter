@@ -1,0 +1,552 @@
+<Window x:Class="CordycepBO4AssetExporter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CordycepBO4AssetExporter"
+        Title="Black Ops 4 Asset Exporter" Height="760" Width="1240" MinWidth="820" MinHeight="480"
+        Background="{StaticResource Bg}" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <!-- the lists on both tabs (and the animated model setup) -->
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="Background" Value="{StaticResource Panel}"/>
+            <Setter Property="RowBackground" Value="#26282C"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="AlternatingRowBackground" Value="#36383E"/>
+            <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource Bg}"/>
+            <Setter Property="Foreground" Value="{StaticResource FgDim}"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#3A5A9E"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Like HydraX: Loaded, then Exported / Error once exported (tooltip: where it went, or what went wrong) -->
+        <Style x:Key="StatusCell" TargetType="TextBlock">
+            <Setter Property="ToolTip" Value="{Binding StatusDetail}"/>
+            <Setter Property="Foreground" Value="{StaticResource FgDim}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Exported">
+                    <Setter Property="Foreground" Value="#7FD17F"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Error">
+                    <Setter Property="Foreground" Value="#FF7A7A"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- what the asset holds (counts, sizes...) - the Zone column took its place -->
+        <Style x:Key="NameCell" TargetType="TextBlock">
+            <Setter Property="ToolTip" Value="{Binding Info}"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top bar -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button x:Name="LoadButton" Content="Load Black Ops 4" Style="{StaticResource AccentButton}" Click="Load_Click"
+                        ToolTip="Reads the assets from Cordycep. If it isn't running, starts it (paths in Settings) and waits for it to load."/>
+                <Button x:Name="CaptureGameButton" Content="Capture from game" Click="CaptureGame_Click"
+                        ToolTip="Cordycep can't link Black Ops 4's runner effects (an effect spawning another - the Cordite's muzzle smoke / gas, robot impacts...): they all point at an empty placeholder. With Black Ops 4 in a match, this reads (only reads, like Greyhound / HydraX) the game's own copies of those effects and saves their runner names to dictionaries\bo4_fx_runners.tsv - exports fill the runners from that file, the game isn't needed again. Do it once per map (each adds what that map loads); Load Black Ops 4 first so the exporter knows which runners are missing. Also saves the game's asset lookup table to live_game\&lt;map&gt;_lookup.tsv. Takes about 2 minutes (it searches the game's memory)."/>
+                <Button x:Name="CordycepSettingsButton" Content="Settings ▾" Click="SettingsMenu_Click"
+                        ToolTip="Where Cordycep and Black Ops 4 are, and which fast files to load">
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="SettingsMenu">
+                            <MenuItem x:Name="SetCordycepPathItem" Header="Set Cordycep path…" Click="SetCordycepPath_Click"/>
+                            <MenuItem x:Name="SetGamePathItem" Header="Set Black Ops 4 path…" Click="SetGamePath_Click"/>
+                            <MenuItem x:Name="SetModToolsPathItem" Header="Set Black Ops III (mod tools) path…" Click="SetModToolsPath_Click"
+                                      ToolTip="Its source_data / model_export GDTs (your own and community ports) are read - only read - so an export doesn't write a second copy of what's already ported there. Only used when set here."/>
+                            <MenuItem x:Name="UseWolffItem" Header="Load assets with Wolff (no Cordycep)" IsCheckable="True" Click="UseWolff_Click"
+                                      ToolTip="Load reads the fast files directly: tools\wolffzones.exe converts each one to a zone image on disk (kept until the game updates), so neither Cordycep nor the game has to run. Everything the exporter writes works this way, and Capture from game isn't needed: effects' runners are read from the fast files."/>
+                            <Separator/>
+                            <MenuItem x:Name="ExportRawItem" Header="Also export raw BO4 data" IsCheckable="True" Click="ExportRaw_Click"
+                                      ToolTip="Also writes every asset as BO4 stores it, with none of the BO3 changes, to raw\ in the export folder"/>
+                            <MenuItem x:Name="ExportSoundsItem" Header="Also export sound files" IsCheckable="True" Click="ExportSounds_Click"
+                                      ToolTip="Exporting a sound bank also writes the audio its aliases play as WAVs to sound_assets\ in the export folder (at the FileSpec paths the alias CSV names). Needs the .NET 8 runtime and the Black Ops 4 folder. Existing WAVs are kept."/>
+                            <MenuItem x:Name="CollectRunnerSlotsItem" Header="Collect effects' runner slots (one fast file at a time)…" Click="CollectRunnerSlots_Click"
+                                      ToolTip="For Capture from game on a low-RAM PC: starts Cordycep on each core_ / mp_ / zm_ fast file alone (never wz_), notes which effects' runners it leaves empty in dictionaries\bo4_fx_runner_slots.tsv, closes it, and moves on. Resumes where it stopped. Close Cordycep first."/>
+                            <MenuItem x:Name="CheckModToolsItem" Header="Skip what's already in my BO3 GDTs" IsCheckable="True" Click="CheckModTools_Click"
+                                      ToolTip="Reads (only reads) the GDTs in the Black Ops III folder's source_data and model_export - your own and community ports, not BO3's stock ones or the exporter's own - and doesn't export again what an export pulls in that one of them already has (it's referenced instead). Assets you pick, and a weapon's own models / anims, are always written. Off: the BO3 folder isn't looked at."/>
+                            <MenuItem x:Name="ExportBo3MatchesItem" Header="Also export assets identical to BO3's" IsCheckable="True" Click="ExportBo3Matches_Click"
+                                      ToolTip="Normally an asset that's the same as BO3's own (tracers, rumbles, impact tables, shellshocks, zbarriers..., BO3's stock images and materials, effect materials BO3 ships) isn't written - BO3's is used. Ticked, they're written too, under BO3's name. One whose BO3 entry is already in a GDT in the export folder is still skipped: a second entry of that name is a gdtDB &quot;Duplicate asset&quot; error."/>
+                            <MenuItem x:Name="RealBrightnessItem" Header="Use BO4's real effect brightness (needs t8_bloom + t8_tonemap)" IsCheckable="True" Click="RealBrightness_Click"
+                                      ToolTip="Ticked: effect materials keep BO4's own brightness (absolute / _pb_ ones at BO4's value / 256, as Treyarch converted its own shared materials, because BO3 doesn't apply BO4's exposure to them). The map needs t8_bloom.dll (bo3_usermap_files\t8_bloom), which gives BO3's bloom BO4's limit - without it very bright effects turn into a giant ball of light wherever the map has bloom - and t8_tonemap.dll (bo3_usermap_files\t8_tonemap), which keeps hot fire orange instead of white. Unticked: the brightness is lowered to suit BO3's own bloom, no DLL needed - close to BO4, with smaller hot cores on the brightest effects."/>
+                            <MenuItem x:Name="ExportShadersItem" Header="Also export material shaders" IsCheckable="True" Click="ExportShaders_Click"
+                                      ToolTip="Exporting a material also writes its BO4 shaders - as BO4 has them (.dxbc) and disassembled with the texture slots and settings named (.asm) - to bo4_shaders\&lt;material&gt; in the export folder, for porting them to BO3"/>
+                            <Separator/>
+                            <MenuItem x:Name="UpdateNamesItem" Header="Update name lists now" Click="UpdateNames_Click"
+                                      ToolTip="Downloads the hash-slinging-slasher name lists (the ones Saluki uses - BO4 and Cold War) and adds any new names to dictionaries\. Names you already have are kept."/>
+                            <MenuItem x:Name="UpdateNamesOnStartItem" Header="Check for name list updates at start" IsCheckable="True" Click="UpdateNamesOnStart_Click"
+                                      ToolTip="When the exporter starts, checks github.com/KingslayerKyle/hash-slinging-slasher and adds any new names (only downloads when the lists changed)"/>
+                            <Separator/>
+                            <MenuItem x:Name="LoadSettingsItem" Header="Cordycep settings…" Click="CordycepSettings_Click"
+                                      ToolTip="Fast files to load, locale prefix, closing Cordycep on exit, and the command it runs"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button x:Name="DictButton" Content="Add dictionary…" Click="Dict_Click"
+                        ToolTip="Add a word list (one string per line, or hash,string) to resolve more names"/>
+            </StackPanel>
+            <!-- one GDT for everything exported (empty: each type's own) -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0">
+                <TextBlock Text="GDT" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Grid>
+                    <TextBox x:Name="GdtBox" Width="240" VerticalContentAlignment="Center" TextChanged="GdtBox_TextChanged"/>
+                    <TextBlock x:Name="GdtHint" Text="default (one per type)" Foreground="{StaticResource FgDim}" Opacity="0.6"
+                               IsHitTestVisible="False" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                </Grid>
+                <TextBlock Text=".gdt" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="DictText" Foreground="{StaticResource FgDim}" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="GameText" Foreground="{StaticResource FgDim}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <TabControl x:Name="MainTabs" Grid.Row="1" SelectionChanged="MainTabs_SelectionChanged">
+            <!-- Every asset type but animations, with a preview of what the export writes -->
+            <TabItem x:Name="AssetsTab" Header="Assets">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button x:Name="FileTypesButton" DockPanel.Dock="Left" Content="File types…" Click="FileTypes_Click"
+                                ToolTip="Choose which asset types the list shows"/>
+                        <TextBlock DockPanel.Dock="Left" Text="Search" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                        <TextBox x:Name="SearchBox" TextChanged="Filter_Changed" MaxWidth="360" HorizontalAlignment="Left" MinWidth="200"/>
+                    </DockPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5*" MinWidth="320"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="6*" MinWidth="280"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid x:Name="AssetGrid" Grid.Column="0" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow"
+                                  SelectionChanged="AssetGrid_SelectionChanged" MouseDoubleClick="AssetGrid_DoubleClick">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Add to animated model" Click="AddToRig_Click"
+                                              ToolTip="Adds the selected models to the Animations tab's animated model setup"/>
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Type" Binding="{Binding TypeLabel}" Width="110"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource NameCell}"/>
+                                <!-- the fast file (zone) Cordycep loaded the asset from -->
+                                <DataGridTextColumn Header="Zone" Binding="{Binding Zone}" Width="Auto"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="72" ElementStyle="{StaticResource StatusCell}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                        <DockPanel Grid.Column="2">
+                            <TextBlock x:Name="PreviewTitle" DockPanel.Dock="Top" Foreground="{StaticResource FgDim}" Margin="0,0,0,6"
+                                       Text="Select an asset to preview" TextTrimming="CharacterEllipsis"/>
+                            <TextBox x:Name="PreviewBox" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     TextWrapping="NoWrap" AcceptsReturn="True" Background="{StaticResource Panel}"/>
+                        </DockPanel>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Models (xmodels), with a preview of what the export writes -->
+            <TabItem x:Name="ModelsTab" Header="Models">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Left" Content="Settings…" Click="ModelSettings_Click"
+                                ToolTip="Model export settings: formats, LODs, and what else to export with a model"/>
+                        <TextBlock DockPanel.Dock="Left" Text="Search" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                        <TextBox x:Name="ModelSearchBox" TextChanged="Filter_Changed" MaxWidth="360" HorizontalAlignment="Left" MinWidth="200"/>
+                    </DockPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5*" MinWidth="320"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="6*" MinWidth="280"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid x:Name="ModelGrid" Grid.Column="0" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow"
+                                  SelectionChanged="ModelGrid_SelectionChanged" MouseDoubleClick="AssetGrid_DoubleClick">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Add to animated model" Click="AddToRig_Click"
+                                              ToolTip="Adds the selected models to the Animations tab's animated model setup"/>
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Type" Binding="{Binding TypeLabel}" Width="110"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource NameCell}"/>
+                                <DataGridTextColumn Header="Zone" Binding="{Binding Zone}" Width="Auto"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="72" ElementStyle="{StaticResource StatusCell}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                        <DockPanel Grid.Column="2">
+                            <TextBlock x:Name="ModelPreviewTitle" DockPanel.Dock="Top" Foreground="{StaticResource FgDim}" Margin="0,0,0,6"
+                                       Text="Select a model to preview" TextTrimming="CharacterEllipsis"/>
+                            <TextBox x:Name="ModelPreviewBox" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     TextWrapping="NoWrap" AcceptsReturn="True" Background="{StaticResource Panel}"/>
+                        </DockPanel>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Weapons and what only weapons use (attachments, camo tables, tracers, impact tables...), with a preview of what the export writes -->
+            <TabItem x:Name="WeaponsTab" Header="Weapons">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Left" Content="Settings…" Click="WeaponSettings_Click"
+                                ToolTip="Weapon export settings: variants, camo tables, what else to export with a weapon (models, animations, effects...)"/>
+                        <TextBlock DockPanel.Dock="Left" Text="Show" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                        <ComboBox x:Name="WeaponTypeBox" DockPanel.Dock="Left" MinWidth="170" SelectionChanged="WeaponTypeBox_SelectionChanged"
+                                  ToolTip="Which of the weapon types the list shows"/>
+                        <TextBlock DockPanel.Dock="Left" Text="Search" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                        <TextBox x:Name="WeaponSearchBox" TextChanged="Filter_Changed" MaxWidth="360" HorizontalAlignment="Left" MinWidth="200"/>
+                    </DockPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5*" MinWidth="300"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="5*" MinWidth="240"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="4*" MinWidth="220"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid x:Name="WeaponGrid" Grid.Column="0" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow"
+                                  SelectionChanged="WeaponGrid_SelectionChanged" MouseDoubleClick="AssetGrid_DoubleClick">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Type" Binding="{Binding TypeLabel}" Width="110"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource NameCell}"/>
+                                <DataGridTextColumn Header="Zone" Binding="{Binding Zone}" Width="Auto"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="72" ElementStyle="{StaticResource StatusCell}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                        <DockPanel Grid.Column="2">
+                            <TextBlock x:Name="WeaponPreviewTitle" DockPanel.Dock="Top" Foreground="{StaticResource FgDim}" Margin="0,0,0,6"
+                                       Text="Select a weapon asset to preview" TextTrimming="CharacterEllipsis"/>
+                            <TextBox x:Name="WeaponPreviewBox" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     TextWrapping="NoWrap" AcceptsReturn="True" Background="{StaticResource Panel}"/>
+                        </DockPanel>
+
+                        <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                        <!-- what the selected weapon takes from other weapons (Bo4WeaponBorrows), by the weapon it comes from -->
+                        <DockPanel Grid.Column="4">
+                            <TextBlock x:Name="BorrowTitle" DockPanel.Dock="Top" Foreground="{StaticResource FgDim}" Margin="0,0,0,6"
+                                       Text="Borrows" TextTrimming="CharacterEllipsis"
+                                       ToolTip="The guns the selected weapon borrows from. Made for another gun (orange): left out of its export - a missing asset. Shared (grey): other guns use it too - exported once to the plain per-type GDT (never the GDT box) unless a GDT already has it; it moves into a gun's own GDT when the gun named in it is exported."/>
+                            <TreeView x:Name="BorrowTree" Background="{StaticResource Panel}" Foreground="{StaticResource Fg}" BorderBrush="{StaticResource Border}">
+                                <TreeView.Resources>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#3A5A9E"/>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#2E3A52"/>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#E3E5E8"/>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#E3E5E8"/>
+                                </TreeView.Resources>
+                                <TreeView.ItemContainerStyle>
+                                    <Style TargetType="TreeViewItem">
+                                        <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+                                    </Style>
+                                </TreeView.ItemContainerStyle>
+                                <TreeView.ItemTemplate>
+                                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                        <TextBlock x:Name="t" Text="{Binding Text}" ToolTip="{Binding Tip}" Padding="2,1"/>
+                                        <HierarchicalDataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Borrowed}" Value="True">
+                                                <Setter TargetName="t" Property="Foreground" Value="#E8A060"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Shared}" Value="True">
+                                                <Setter TargetName="t" Property="Foreground" Value="{StaticResource FgDim}"/>
+                                            </DataTrigger>
+                                        </HierarchicalDataTemplate.Triggers>
+                                    </HierarchicalDataTemplate>
+                                </TreeView.ItemTemplate>
+                            </TreeView>
+                        </DockPanel>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- Animations, with the animated model (the xanim GDT's "model": the skeleton they're exported against) beside them -->
+            <TabItem x:Name="AnimsTab" Header="Animations">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Left" Content="Settings…" Click="AnimSettings_Click"
+                                ToolTip="Animation export settings: formats"/>
+                        <TextBlock DockPanel.Dock="Left" Text="Search" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                        <TextBox x:Name="AnimSearchBox" TextChanged="Filter_Changed" MaxWidth="360" HorizontalAlignment="Left" MinWidth="200"/>
+                    </DockPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="4*" MinWidth="260"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="5*" MinWidth="280"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="3*" MinWidth="180"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid x:Name="AnimGrid" Grid.Column="0" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow"
+                                  SelectionChanged="AnimGrid_SelectionChanged" MouseDoubleClick="AssetGrid_DoubleClick">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Type" Binding="{Binding TypeLabel}" Width="110"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource NameCell}"/>
+                                <DataGridTextColumn Header="Zone" Binding="{Binding Zone}" Width="Auto"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="72" ElementStyle="{StaticResource StatusCell}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                        <DockPanel Grid.Column="2">
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                                <TextBlock DockPanel.Dock="Left" Foreground="{StaticResource FgDim}" Text="Animated model" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox x:Name="RigNameBox" TextChanged="RigNameBox_TextChanged"
+                                         ToolTip="The animated model's name: model_export\black_ops_4\&lt;name&gt;\&lt;name&gt;.xmodel_bin, which the xanims' &quot;model&quot; points at (APE converts them against it - no GDT entry), and the folder the anims go to (xanim_export\black_ops_4\&lt;name&gt;). Empty: the first model's name + _animated_model."/>
+                            </DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                                <TextBlock DockPanel.Dock="Left" Foreground="{StaticResource FgDim}" Text="Preview on" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox x:Name="PreviewModelBox" TextChanged="PreviewModelBox_TextChanged"
+                                         ToolTip="The xanims' previewModel - what APE shows them on. Through a conversion rig it has to be a BO3 model weighted to the rig's target joints (e.g. stock T7 viewarms, c_t7_mp_warrior_viewarms1); the model parented to the rig (the gun) becomes previewAttachModel. Empty: the first model (Brutus's body)."/>
+                            </DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                <Grid>
+                                    <TextBox x:Name="RigModelBox" Width="300" PreviewKeyDown="RigModelBox_PreviewKeyDown" TextChanged="RigModelBox_TextChanged"
+                                             ToolTip="Type part of a model's name to search the loaded models; Up / Down and Enter, or click one, to add it (or right-click models on the Assets tab > Add to animated model)"/>
+                                    <!-- the loaded models matching what's typed -->
+                                    <Popup x:Name="RigModelPopup" PlacementTarget="{Binding ElementName=RigModelBox}" Placement="Bottom" StaysOpen="False"
+                                           AllowsTransparency="True" PopupAnimation="None">
+                                        <ListBox x:Name="RigModelList" Width="{Binding ActualWidth, ElementName=RigModelBox}" MaxHeight="320"
+                                                 Background="{StaticResource Panel}" Foreground="{StaticResource Fg}" BorderBrush="{StaticResource Border}"
+                                                 PreviewMouseLeftButtonDown="RigModelList_PreviewMouseLeftButtonDown"
+                                                 VirtualizingStackPanel.IsVirtualizing="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                            <ListBox.ItemContainerStyle>
+                                                <Style TargetType="ListBoxItem">
+                                                    <Setter Property="Focusable" Value="False"/>
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="ListBoxItem">
+                                                                <Border x:Name="b" Background="Transparent" Padding="6,3">
+                                                                    <ContentPresenter/>
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="b" Property="Background" Value="#36383E"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsSelected" Value="True">
+                                                                        <Setter TargetName="b" Property="Background" Value="#3A5A9E"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </ListBox.ItemContainerStyle>
+                                        </ListBox>
+                                    </Popup>
+                                </Grid>
+                                <Button Content="Add model" Click="AddRigModel_Click" Margin="6,0,6,0"/>
+                                <Button Content="Add weapon…" Click="AddWeapon_Click" Margin="0,0,6,0"
+                                        ToolTip="A weapon's gun and attachments, each placed as BO4 places it (the weapon's viewmodelTag, the attachment uniques' tags / offsets) - pick which to add. The weapons of the selected animations are listed first."/>
+                                <Button x:Name="AddConversionButton" Content="Add conversion rig ▾" Click="AddConversion_Click"
+                                        ToolTip="A conversion rig (e.g. Blak's T8-T7 rig): a Maya scene (.mb / .ma) in the conversion_rigs folder whose constraints drive one skeleton from another. The anims are written on its target skeleton - Maya isn't needed.">
+                                    <Button.ContextMenu>
+                                        <ContextMenu x:Name="ConversionMenu"/>
+                                    </Button.ContextMenu>
+                                </Button>
+                                <Button x:Name="RemoveRigModelButton" Content="Remove" Click="RemoveRigModel_Click" IsEnabled="False"/>
+                                <Button Content="Clear" Click="ClearRig_Click"/>
+                            </StackPanel>
+                            <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Border}"
+                                    BorderThickness="1" Padding="8,6" Margin="0,8,0,0">
+                                <TextBlock x:Name="RigCoverageText" TextWrapping="Wrap" Foreground="{StaticResource FgDim}"
+                                           Text="Add the models the animations play on. The first is the root; each other one is merged into a part (same-name joints become one) or parented to one of its joints."/>
+                            </Border>
+                            <DataGrid x:Name="RigGrid" SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False"
+                                      CanUserDeleteRows="False" CanUserSortColumns="False" SelectionChanged="RigGrid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="2*" IsReadOnly="True" ElementStyle="{StaticResource NameCell}"/>
+                                    <DataGridTemplateColumn Header="How" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <ComboBox ItemsSource="{Binding ModeChoices}" SelectedItem="{Binding Mode, UpdateSourceTrigger=PropertyChanged}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="Part" Width="2*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <ComboBox ItemsSource="{Binding ParentChoices}" SelectedItem="{Binding Parent, UpdateSourceTrigger=PropertyChanged}"
+                                                          IsEnabled="{Binding UsesParent}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="Joint" Width="1.5*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <ComboBox ItemsSource="{Binding JointChoices}" SelectedItem="{Binding Joint, UpdateSourceTrigger=PropertyChanged}"
+                                                          IsEnabled="{Binding UsesJoint}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="Offset" Width="1.2*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding Offset, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding UsesJoint}" BorderThickness="0" Padding="2,1"
+                                                         ToolTip="Where the model's root sits in the joint's space: x, y, z (inches). Filled from the attachment unique by Add weapon…"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="Rotation" Width="1*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding Rotation, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding UsesJoint}" BorderThickness="0" Padding="2,1"
+                                                         ToolTip="The model's turn on the joint: pitch, yaw, roll (degrees, BO3's order)"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                        <!-- the animated model's joints: the ones selected are exported (none selected = all of them), picked as in Maya -->
+                        <!-- the joints: the ones to export (the tree), and the ones the selected anims drive (missing from the rig in red) -->
+                        <TabControl Grid.Column="4" Padding="0,6,0,0">
+                            <TabItem Header="Export">
+                        <DockPanel>
+                            <TextBlock x:Name="JointTitle" DockPanel.Dock="Top" Foreground="{StaticResource FgDim}" Margin="0,0,0,6"
+                                       Text="Joints to export" TextTrimming="CharacterEllipsis"/>
+                            <CheckBox x:Name="AutoJointsBox" DockPanel.Dock="Top" IsChecked="True" Margin="0,0,0,6" Click="AutoJoints_Click"
+                                      Content="Auto - each animation's own joints"
+                                      ToolTip="Through a conversion rig, each animation is written with the joints it drives - found from the rig's constraints, whatever its namespace (as Blak's README picks them: tag_torso + tag_cambone hierarchies for full anims, tag_view + tag_torso for ADS / bob anims, just the posed arm for hand poses). The tree shows the selected animation's set. Click a joint to pick by hand instead."/>
+                            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Button Content="Select hierarchy" Click="SelectHierarchy_Click" Padding="8,3"
+                                        ToolTip="Adds every joint under the selected ones (Maya's Select > Hierarchy)"/>
+                                <Button Content="Clear" Click="ClearJoints_Click" Padding="8,3"
+                                        ToolTip="Deselects every joint - then all of them are exported"/>
+                            </WrapPanel>
+                            <TreeView x:Name="JointTree" Background="{StaticResource Panel}" Foreground="{StaticResource Fg}" BorderBrush="{StaticResource Border}"
+                                      ToolTip="As in Maya's outliner: click a joint to select it, Shift+click another to select everything between them, Ctrl+click to add (or remove) a single one; Select hierarchy adds everything under the selection">
+                                <TreeView.Resources>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent"/>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="Transparent"/>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#E3E5E8"/>
+                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#E3E5E8"/>
+                                </TreeView.Resources>
+                                <TreeView.ItemContainerStyle>
+                                    <Style TargetType="TreeViewItem">
+                                        <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+                                    </Style>
+                                </TreeView.ItemContainerStyle>
+                                <TreeView.ItemTemplate>
+                                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                        <Border x:Name="b" Padding="4,1" CornerRadius="2" Background="Transparent" MouseLeftButtonDown="Joint_MouseDown">
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </Border>
+                                        <HierarchicalDataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                <Setter TargetName="b" Property="Background" Value="#3A5A9E"/>
+                                            </DataTrigger>
+                                        </HierarchicalDataTemplate.Triggers>
+                                    </HierarchicalDataTemplate>
+                                </TreeView.ItemTemplate>
+                            </TreeView>
+                        </DockPanel>
+                            </TabItem>
+                            <TabItem x:Name="AnimJointsTab" Header="Animation">
+                                <DockPanel>
+                                    <TextBlock x:Name="AnimJointTitle" DockPanel.Dock="Top" Foreground="{StaticResource FgDim}" Margin="0,0,0,6" TextWrapping="Wrap"
+                                               Text="Select animations to see the joints they drive"/>
+                                    <ListBox x:Name="AnimJointList" Background="{StaticResource Panel}" BorderBrush="{StaticResource Border}"
+                                             VirtualizingStackPanel.IsVirtualizing="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ToolTip="The joints the selected animations drive. Red: no model in the rig set up so far has it - a model still to add (or one the anim only uses on some characters).">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Focusable" Value="False"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <Border Padding="6,1"><ContentPresenter/></Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock x:Name="t" Text="{Binding Name}" Foreground="{StaticResource Fg}"/>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding Missing}" Value="True">
+                                                        <Setter TargetName="t" Property="Foreground" Value="#FF7A7A"/>
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </DockPanel>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+
+        <!-- Bottom bar (exports the tab that's showing) -->
+        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="ExportSelectedButton" Content="Export selected" Click="ExportSelected_Click" IsEnabled="False"/>
+                <Button x:Name="ExportAllButton" Content="Export all shown" Style="{StaticResource AccentButton}" Click="ExportAll_Click" IsEnabled="False" Margin="0"/>
+            </StackPanel>
+            <TextBlock Text="Output" Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="0,0,6,0" DockPanel.Dock="Left"/>
+            <Button DockPanel.Dock="Left" Content="…" Padding="8,3" Click="Browse_Click" Margin="0,0,6,0"/>
+            <Button DockPanel.Dock="Left" Content="Open" Padding="8,3" Click="OpenFolder_Click"/>
+            <TextBox x:Name="OutputBox" Margin="0,0,12,0" VerticalContentAlignment="Center"/>
+        </DockPanel>
+
+        <TextBlock x:Name="StatusText" Grid.Row="3" Foreground="{StaticResource FgDim}" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+    </Grid>
+</Window>

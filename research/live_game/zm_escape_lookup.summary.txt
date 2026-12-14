@@ -1,0 +1,22 @@
+zm_escape, 2026-11-02 21:35 - 23804 entries in 21 runs, 21762 named
+run 0: 6059 entries at exe 0x7FF64DD8C2E8, 5994 named - wpn_t8_zm_elixir_bottle_ultra_world, wpn_t8_loot_smg_fastburst_mag_mk2_world, p8_zm_vapor_altar_icon_01_bandolierbandit, attach_t8_sniper_power_semi_hical_sig_02_world, c_t8_mp_spe_hacker_superhero_lowerbody1, c_t8_mp_spe_firebreak_apocalypse_torso1_armormedium
+run 1: 11 entries at exe 0x7FF64DDBC2E8, 11 named - $default_aitype, spawner_zm_ghost, spawner_zm_ghost_rob, spawner_zm_dog, spawner_zm_ghost_hound, spawner_zm_brutus
+run 2: 56 entries at exe 0x7FF64DDBCED0, 45 named - c_t8_zmb_mob_hero_richtofen2, c_t8_zmb_mob_hero_dempsey1_igc, c_t8_bo_3rd_male4, c_t8_bo_3rd_male1, c_usa_dempsey_zm, c_t8_zmb_mob_hero_richtofen2_igc
+run 3: 551 entries at exe 0x7FF64DDC35C0, 550 named - zombie_perk_bottle_death_perception, dualoptic_sniper_damagesemi_t8_mp, dualoptic_sniper_damagesemi_t8_zm, hero_minigun_t8_lv3_zm, dualoptic_lmg_standard_t8_zm, hero_chakram_lv1_zm
+run 4: 592 entries at exe 0x7FF64DDCC5C0, 295 named - boast_pogo_slam, ges_blinded_one_handed, boast_g_dance, ges_snowball, boast_ruin_dance_fem, boast_g_dance_fem
+run 5: 46 entries at exe 0x7FF64DDD85C0, 19 named - gestable_zombie_perk_totem_bandolier, gestable_zombie_perk_totem_blaze, gestable_perk_bottle, gestable_zombie_spoon_flourish, gestable_zombie_perk_totem_slider, gestable_default
+run 6: 163 entries at exe 0x7FF64DDDB5A8, 145 named - combat_robot_land, damage_light, zm_weap_scepter_ray_rumble, bow_draw_loop, reload_clipin, defaultweapon_melee
+run 7: 34 entries at exe 0x7FF64DDDC868, 33 named - pain_zm, status_effect_deaf, pain, hold_breath_mp, frag_grenade_mp, flashbang
+run 8: 31 entries at exe 0x7FF64DDDCE68, 30 named - dot_purifier, dot_wraith_fire, blind, suppress_uber, dot_radiation_final_stage, slowed
+run 9: 293 entries at exe 0x7FF64DDDD468, 284 named - ui_cam_icon_ar_standard, ui_cam_cac_smg_accurate, ui_cam_cac_launcher_standard, ui_cam_cac_smg_fastfire, ui_cam_draft_common, ui_cam_cac_melee_club
+run 10: 12586 entries at exe 0x7FF64DDE4C68, 11678 named - pb_emote_shared_male_shadowboxing_out, pt_dw_fem_prone_react_fire_2, pt_dw_fem_prone_react_fire_1, vm_smg_handling_ads_acog_down, pb_ninja_blade_long_attack_02, pb_ninja_blade_long_attack_01
+run 11: 27 entries at exe 0x7FF64DE44C68, 27 named - p8_fxanim_zm_esc_recreationyard_rocks_a_sanim, p8_fxanim_zm_esc_recreationyard_rocks_b_in_sanim, p8_fxanim_zm_esc_gondola_wires_transition_in_sanim, p8_fxanim_zm_esc_recreationyard_rocks_c_sanim, p8_fxanim_zm_esc_gondola_wires_idle_sanim, p8_fxanim_zm_esc_recreationyard_rocks_b_out_sanim
+run 12: 1647 entries at exe 0x7FF64DE4AC68, 1647 named - gd_c_t8_mp_spe_prophet_lowerbody1_dotd_cst, events_cluster_semtex_stick, activecamoinfo_t8_sig_lmg_heavy_seventies_van, gd_c_t8_mp_spe_prophet_arms1_cst, gd_c_t8_mp_spe_outrider_pirate_lowerbody1, activecamoinfo_t8_sig_ar_accurate_postapocalyptic
+run 13: 48 entries at exe 0x7FF64DE693E8, 48 named - gear_equipmentcharge_mp, talent_reveal_mp, defaulttalent, talent_looter_wz, talent_gungho_wz, talent_gungho_mp
+run 14: 30 entries at exe 0x7FF64DE6B410, 29 named - specialty_fastreload_zombies, specialty_firesale_zombies, t7_hud_zm_aat_blastfurnace, damage_feedback_glow_orange, mc/hud_keyline_enemyequip, damage_feedback
+run 15: 40 entries at exe 0x7FF64DE9FC10, 40 named - ct_skirmishoutro_crash, ct_skirmishdomination_loadingmovie, ct_tutocrash_loadingmovie, ct_tutoseraph_loadingmovie, ct_skirmishoutro_prophet, ct_skirmishcontrol_loadingmovie
+run 16: 138 entries at exe 0x7FF64DEA2C10, 98 named - weapon/fx_prox_grenade_wrn_red, _t6/explosions/fx_default_explosion, weapon/fx_trophy_radius_indicator, electric/fx8_elec_spark_gib_robot_limb_lft, _t6/misc/fx_equip_tac_insert_light_grn, maps/zm_escape/fx8_ghoul_trail
+run 17: 24 entries at exe 0x7FF64DEA6390, 24 named - zm_hint_text, zm_trial_counter, lower_message, zm_arcade_timer, self_revive_visuals, zm_armor
+run 18: 1364 entries at exe 0x7FF64DF68190, 707 named - zm_ai/fx8_dog_tail_glow, weapon/fx8_amulet_impact, fire/fx_fire_ai_robot_head_loop, zm_weapons/fx8_tomahawk_trail_ug, maps/zm_escape/fx8_wolf_soul_charge_impact_sm, impacts/fx8_bul_impact_confetti_headshot_fatal_robot
+run 19: 33 entries at exe 0x7FF64DF74190, 27 named - weapon_katana_smoke_3p, gadget_icepick_hacked_3p, icepick_carepkg, icepick_smartcover, jammer_tripwire, icepick_tripwire
+run 20: 31 entries at exe 0x7FF64DF74790, 31 named - zm_hint_text, zm_towers_pap_hud, zm_towers_challenges_hud, zm_towers_crowd_meter, lower_message, zm_arcade_timer

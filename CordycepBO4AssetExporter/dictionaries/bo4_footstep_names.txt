@@ -1,0 +1,4 @@
+# BO4 footstep names found by guessing (not in any public list)
+brutfootsteps_walk
+brutfootsteps_run
+brutfootsteps_sprint

@@ -1,0 +1,54 @@
+// BO4 AI names worked out by hashing guesses (T8 FNV-1a) - AST tables/columns/values, ASM substates, AM aliases
+// AST wildcard
+*
+// ASM substates (the AST table for each is "<substate>@<state>")
+ground_slam
+destroy_monkeybomb
+lockdown_stub
+purchase_lockdown
+parametric_traverse
+stun_in
+stun_loop
+stun_out
+arrive
+// AST tables - brutus
+arrive@brutus
+death@brutus
+destroy_monkeybomb@brutus
+ground_slam@brutus
+idle@brutus
+melee@brutus
+move@brutus
+pain@brutus
+parametric_traverse@brutus
+purchase_lockdown@brutus
+stun_in@brutus
+stun_loop@brutus
+stun_out@brutus
+// AST columns
+_locomotion_speed
+_locomotion_speed_zombie
+_parametric_traversal_type
+_traversal_height_min
+_traversal_height_max
+_traversal_width_min
+_traversal_width_max
+_lockdown_type
+// AST values - lockdown types (zm_lockdown_util function_22aeb4e9)
+magic_box
+pap
+boards
+perk
+wallbuy
+crafting_table
+trap
+invalid
+// AM aliases
+anim_brutus_walk_jump_down_160
+// Fonts (TTF assets and their source file names) - most resolve from the font's own name table, these don't
+notosanscjk_bold
+notosanscjk_light
+notosanscjk_regular
+NotoSansCJK-Bold.ttc
+NotoSansCJK-Light.ttc
+NotoSansCJK-Regular.ttc

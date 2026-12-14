@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7C2A4E0B-5B1D-4C8E-9A51-3E6F0B9A2D11}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CordycepBO4AssetExporter</RootNamespace>
+    <AssemblyName>BlackOps4AssetExporter</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="ProgressWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="ProgressWindow.xaml.cs">
+      <DependentUpon>ProgressWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="FileTypesWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="FileTypesWindow.xaml.cs">
+      <DependentUpon>FileTypesWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="CordycepSettingsWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="CordycepSettingsWindow.xaml.cs">
+      <DependentUpon>CordycepSettingsWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="FastFilesWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="FastFilesWindow.xaml.cs">
+      <DependentUpon>FastFilesWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="FileTypeFilter.cs" />
+    <Compile Include="Core\ProcessMemory.cs" />
+    <Compile Include="Core\Cordycep.cs" />
+    <Compile Include="Core\IAssetSource.cs" />
+    <Compile Include="Core\ZoneMemory.cs" />
+    <Compile Include="Core\WolffSource.cs" />
+    <Compile Include="Core\AppInfo.cs" />
+    <Compile Include="Core\CordycepSettings.cs" />
+    <Compile Include="Core\NameListUpdater.cs" />
+    <Compile Include="Core\SoundExtractor.cs" />
+    <Compile Include="Core\ImageExtractor.cs" />
+    <Compile Include="Core\TextureDecoder.cs" />
+    <Compile Include="Core\ShaderAnalyzer.cs" />
+    <Compile Include="Core\CordycepLauncher.cs" />
+    <Compile Include="Core\HashDictionary.cs" />
+    <Compile Include="Core\Json.cs" />
+    <Compile Include="Core\Bo4Asset.cs" />
+    <Compile Include="Core\Bo4AssetExporter.cs" />
+    <Compile Include="Core\Bo4FxExporter.cs" />
+    <Compile Include="Core\Bo4LiveGame.cs" />
+    <Compile Include="Core\Bo4FxRunners.cs" />
+    <Compile Include="Core\Bo4EfxWriter.cs" />
+    <Compile Include="Core\Bo4FxPort.cs" />
+    <Compile Include="Core\Bo4SunSettings.cs" />
+    <Compile Include="Core\Bo4Fog.cs" />
+    <Compile Include="Core\Bo4Images.cs" />
+    <Compile Include="Core\Bo4Beam.cs" />
+    <Compile Include="Core\Bo4Destructible.cs" />
+    <Compile Include="Core\Bo4GameData.cs" />
+    <Compile Include="Core\Bo4SoundGlobals.cs" />
+    <Compile Include="Core\Bo4GunSounds.cs" />
+    <Compile Include="Core\Bo3AssetNames.cs" />
+    <Compile Include="Core\Bo4XModel.cs" />
+    <Compile Include="Core\Bo4XAnim.cs" />
+    <Compile Include="Core\MayaScene.cs" />
+    <Compile Include="Core\ConversionRig.cs" />
+    <Compile Include="Core\Bo4WeaponParts.cs" />
+    <Compile Include="Core\Bo4WeaponBorrows.cs" />
+    <Compile Include="WeaponPartsWindow.cs" />
+    <Compile Include="AnimRig.cs" />
+    <Compile Include="BorrowNode.cs" />
+    <Compile Include="TypeSettingsWindow.cs" />
+    <Compile Include="Core\Bo4LensFlare.cs" />
+    <Compile Include="Core\Bo4Weapons.cs" />
+    <Compile Include="Core\Bo4Localize.cs" />
+    <Compile Include="Core\Bo4Accuracy.cs" />
+    <Compile Include="Core\Bo4Camo.cs" />
+    <Compile Include="Core\Bo4AssetKinds.cs" />
+    <Compile Include="Core\Bo4Attachments.cs" />
+    <Compile Include="Core\Bo4AttachmentUniques.cs" />
+    <Compile Include="Core\Bo4WeaponSupport.cs" />
+    <Compile Include="Core\Bo4ShaderExport.cs" />
+    <Compile Include="Core\Bo4Includes.cs" />
+    <Compile Include="Core\Bo4Collmap.cs" />
+    <Compile Include="Core\NameDatabase.cs" />
+    <Compile Include="Core\FontInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="native\bo4decrypt\bo4decrypt.dll">
+      <Link>bo4decrypt.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="conversion_rigs\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="tools\wolffzones\bin\wolffzones.exe">
+      <Link>tools\wolffzones.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="tools\wolffzones\wolff\profiles\bo4\*.*">
+      <Link>tools\wolff_profiles\bo4\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- wolffzones.exe is GPL-3.0: its complete source (Wolff's, and the libraries linked into it) and licences ship next to it -->
+    <None Include="tools\wolffzones\**\*" Exclude="tools\wolffzones\bin\**">
+      <Link>tools\wolffzones_source\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\bo4decrypt\*.cpp;native\bo4decrypt\*.hpp;native\bo4decrypt\build.cmd">
+      <Link>tools\bo4decrypt_source\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- bo4casc.dll (CascLib wrapper bo4images falls back to) and its source -->
+    <None Include="tools\bo4casc\bo4casc.dll">
+      <Link>tools\bo4casc.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="tools\bo4casc\bo4casc.cpp">
+      <Link>tools\bo4casc_source\bo4casc.cpp</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- BO3 mod tools files the exports need (the *_t8 material types, weaponcamo.awi) and their README -->
+    <None Include="bo3_t8_types\**\*">
+      <Link>bo3_mod_tools_files\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- t8_melee.dll (BO4 weapon controls) laid out as a usermap's folders, with its loader, README and source -->
+    <None Include="native\t8_melee\t8_melee.dll">
+      <Link>bo3_usermap_files\t8_melee\zone\t8_melee.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_melee\ui\t8_melee\t8_melee.lua">
+      <Link>bo3_usermap_files\t8_melee\ui\t8_melee\t8_melee.lua</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_melee\README_t8_melee.txt">
+      <Link>bo3_usermap_files\t8_melee\README_t8_melee.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_melee\t8_melee.cpp;native\t8_melee\build.bat">
+      <Link>bo3_usermap_files\t8_melee\source\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- t8_tonemap.dll (BO4's tonemap / bloom order in place of BO3's) laid out as a usermap's folders, with its loader, README and source -->
+    <None Include="native\t8_tonemap\t8_tonemap.dll">
+      <Link>bo3_usermap_files\t8_tonemap\zone\t8_tonemap.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_tonemap\ui\t8_tonemap\t8_tonemap.lua">
+      <Link>bo3_usermap_files\t8_tonemap\ui\t8_tonemap\t8_tonemap.lua</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_tonemap\README_t8_tonemap.txt">
+      <Link>bo3_usermap_files\t8_tonemap\README_t8_tonemap.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_tonemap\t8_tonemap.cpp;native\t8_tonemap\build.bat">
+      <Link>bo3_usermap_files\t8_tonemap\source\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- t8_bloom.dll (BO4's bloom limit in BO3's bloom, for effects at BO4's real brightness) laid out as a usermap's folders, with its loader, README and source -->
+    <None Include="native\t8_bloom\t8_bloom.dll">
+      <Link>bo3_usermap_files\t8_bloom\zone\t8_bloom.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_bloom\ui\t8_bloom\t8_bloom.lua">
+      <Link>bo3_usermap_files\t8_bloom\ui\t8_bloom\t8_bloom.lua</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_bloom\README_t8_bloom.txt">
+      <Link>bo3_usermap_files\t8_bloom\README_t8_bloom.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="native\t8_bloom\t8_bloom.cpp;native\t8_bloom\build.bat">
+      <Link>bo3_usermap_files\t8_bloom\source\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="THIRD_PARTY_NOTICES.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="README.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="strings.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="dictionaries\*.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="dictionaries\*.cdb">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="dictionaries\*.wni">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="dictionaries\*.tsv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="dictionaries\*.gdt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

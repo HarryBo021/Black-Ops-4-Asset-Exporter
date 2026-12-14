@@ -1,0 +1,6 @@
+{
+  "name": "wolffzones",
+  "version-string": "0.0.1",
+  "dependencies": [ "libdeflate", "lz4", "miniz", "casclib", "nlohmann-json", "zydis", "xxhash" ]
+}
+

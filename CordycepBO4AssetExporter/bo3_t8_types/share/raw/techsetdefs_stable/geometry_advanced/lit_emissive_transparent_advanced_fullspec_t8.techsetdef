@@ -1,0 +1,100 @@
+// lit_emissive_transparent_advanced_fullspec_t8 (Black Ops 4 Asset Exporter): BO3's lit_emissive_transparent_advanced with a colour
+// spec map (specColorMap = specularMap, as lit_emissive_advanced_fullspec) - BO4's see-through lit_emissive variants that read their
+// spec map as RGB (the Vanguard scope lens). Same GDT keys as the stock type, minus specColorTint (the map is the colour).
+// Pixel shader: shaders_stable\t8\t8_lit_emissive_transparent_fullspec_ps.hlsl (BO3's own program with the spec block changed).
+// The vertex shader is BO3's own: the techniques keep the stock type's source and defines, so it comes from the prebuilt cache.
+#include "lit_base_mid"
+#include "transparent_shadow_base"
+#include "emissive_base"
+#include "transparent_base"
+#include "camo_base"
+
+Globals()
+{
+	category = "Geometry Advanced"
+
+	renderFlags = "lit transparent"
+	availablePrefixes = "mc/ mcs/"
+}
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Texture( "specColorMap" )
+{
+	image = Image( <specColorMap, $specular> )
+	semantic = "specularMap"
+	tweak = Tweak()
+	{
+		category  = "Specular and Gloss"
+		title     = "Specular Map"
+		sortindex = "20"
+	}
+}
+
+Texture( "tintMask" )
+{
+	image = Image()
+	{
+		map = <colorMap01, $white_reveal>
+	}
+	semantic = "revealMap"
+	tweak = Tweak()
+	{
+		category  = "Color"
+		title     = "Tint Mask"
+		sortindex = "20"
+	}
+}
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+float1( "layerDepth" )
+{
+	x = <waterRoughness>
+	tweak = Tweak()
+	{
+		category  = "Emissive"
+		title     = "Depth"
+		sortindex = "30"
+	}
+}
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Technique( "unlit" )
+{
+	state = "blend + depth"
+	defines = "USE_COLOR_TINT", "USE_TINT_MASK"
+	source = "techsetdef_unlit_simple.hlsl"
+	vs = "vs_generic"
+	ps = "ps_generic"
+}
+
+Technique( "lit" )
+{
+	state = "blend + depth"
+	defines = "USE_COLOR_TINT", "USE_TINT_MASK"
+	source = "lit_emissive_transparent.hlsl"
+	vs = "vs_generic"
+	ps = PixelShader() : "ps_generic"
+	{
+		source = "t8/t8_lit_emissive_transparent_fullspec_ps.hlsl"
+	}
+}
+
+Technique( "oit" ) : "lit"
+{
+	state = "fallback + depth + rez"
+	defines += "USE_OIT"
+}
+
+Technique( "debug color texel" )
+{
+	state = "blend + depth"
+	source = "ToolsGfx/debug_texeldensity.hlsl"
+	vs = "vs_generic"
+	ps = PixelShader() : "ps_generic"
+	{
+		defines = "DEBUG_COLOR_TEXELS"
+	}
+}

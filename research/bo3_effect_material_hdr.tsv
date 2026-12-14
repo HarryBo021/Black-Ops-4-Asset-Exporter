@@ -1,0 +1,534 @@
+// BO3 retail effect materials (Cordycep bo3 handler: common files + 14 zm maps): name, hdrScale (@184 of technique 6 $Globals), useOldHDRScale (@224), other non-zero floats
+gfx_abilities_firebug_back_em	256	0	212=1 220=1
+gfx_abilities_firebug_em	256	0	212=1 220=1
+gfx_abilities_firefly_back_em	256	0	212=1 220=1
+gfx_abilities_firefly_em	256	0	212=1 220=1
+gfx_abilities_firefly_red_em_i1024	1024	0	212=1 220=1
+gfx_abilities_firefly_wht_em_i1024	1024	0	212=1 220=1
+gfx_beam_electric_em_nocull	16	0	212=1 220=1
+gfx_bio_bird_bottom_anim_em	10	0	212=1 220=1
+gfx_bio_butterfly_top_em_high_contrast	8	0	192=0.8 208=0.24228 212=1 220=1
+gfx_bio_fly_top_em	8	0	212=1 220=1
+gfx_bio_fly_top_em_i1024	1024	0	212=1 220=1
+gfx_chalk_ascend_darkness_em	10	0	212=1 220=1
+gfx_chalk_help_em	10	0	212=1 220=1
+gfx_clouds_01_infection_fallaway_em_light	1	0	192=0.5 212=0.21586 220=1
+gfx_clouds_2x2_em	64	0	212=1 220=1
+gfx_de_rez_anim_em	128	0	212=1 220=1
+gfx_debris_clump_em	8	0	212=1 220=1
+gfx_debris_clumps_em	32	0	212=1 220=1
+gfx_debris_clumps_em_i256	256	0	212=1 220=1
+gfx_debris_clumps_em_i256_nomip	256	0	212=1 220=1
+gfx_debris_clumps_em_i8	8	0	212=1 220=1
+gfx_debris_clumps_em_nomip	32	0	212=1 220=1
+gfx_debris_embers_desat_em	1024	0	192=1 212=1 220=1
+gfx_debris_embers_em	8	0	212=1 220=1
+gfx_debris_embers_em_i1024	1024	0	212=1 220=1
+gfx_debris_embers_em_i128	128	0	212=1 220=1
+gfx_debris_embers_em_i8192	8192	0	212=1 220=1
+gfx_debris_spike_lg_em_i256	256	0	212=1 220=1
+gfx_debris_spike_md_em_i256	256	0	212=1 220=1
+gfx_debris_trash_multiple_em	128	0	212=1 220=1
+gfx_debris_trash_multiple_em_full_max_desat	128	0	192=1 212=1 220=1
+gfx_debris_trash_multiple_em_i8	8	0	212=1 220=1
+gfx_debug_smk_trail_em	0	0	192=1 212=1 220=1
+gfx_dollycam_tracer	0	0	192=128 212=1 220=1
+gfx_dust_burst_lg_anim_em	8	0	212=1 220=1
+gfx_dust_burst_lg_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_dust_burst_md_anim_em	8	0	212=1 220=1
+gfx_dust_burst_md_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_dust_burst_md_anim_em_i1024	1024	0	212=1 220=1
+gfx_dust_clump_em	8	0	212=1 220=1
+gfx_dust_fall_lg_anim_em	8	0	212=1 220=1
+gfx_dust_fall_lg_anim_em_i256	255	0	212=1 220=1
+gfx_dust_fall_sm_anim_em	8	0	212=1 220=1
+gfx_dust_gen_em	8	0	212=1 220=1
+gfx_dust_heli_swirl_anim_em	8	0	212=1 220=1
+gfx_dust_heli_swirl_anim_em_i512	512	0	212=1 220=1
+gfx_dust_heli_swirl_anim_em_nocull	8	0	212=1 220=1
+gfx_dust_mote_01_em	32	0	212=1 220=1
+gfx_dust_mote_01_em_i64	64	0	212=1 220=1
+gfx_dust_mote_01_em_i8	8	0	212=1 220=1
+gfx_dust_mote_03_em	8	0	212=1 220=1
+gfx_dust_spike_lg_anim_em	8	0	212=1 220=1
+gfx_dust_spike_md_anim_em	8	0	212=1 220=1
+gfx_dust_spike_md_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_dust_spike_md_anim_em_i512	512	0	212=1 220=1
+gfx_dust_spike_sm_anim_em	8	0	212=1 220=1
+gfx_dust_spike_sm_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_dust_swirl_md_anim_em	8	0	212=1 220=1
+gfx_dust_wind_md_anim_em	32	0	212=1 220=1
+gfx_elec_arc_bolt_em	16	0	212=1 220=1
+gfx_elec_arc_bolt_em_i12	12	0	212=1 220=1
+gfx_elec_arc_bolt_em_i512	512	0	212=1 220=1
+gfx_elec_arc_omni_em	16	0	212=1 220=1
+gfx_elec_arc_omni_em_i512	512	0	212=1 220=1
+gfx_elec_arc_omni_em_i512_nocull	512	0	212=1 220=1
+gfx_elec_arc_rand_center_em	16	0	212=1 220=1
+gfx_elec_arc_rand_center_em_i512	512	0	212=1 220=1
+gfx_elec_arc_rand_center_em_i512_nocull	512	0	212=1 220=1
+gfx_elec_arc_shock_em	16	0	212=1 220=1
+gfx_elec_arc_shock_em_i512	512	0	212=1 220=1
+gfx_elec_arc_shock_em_i512_nocull	512	0	212=1 220=1
+gfx_elec_trail_em	0	0	192=16 212=1 220=1
+gfx_elec_trail_em_i1024	0	0	192=1024 212=1 220=0.37647
+gfx_exp_alpha_anim_em	256	0	212=1 220=1
+gfx_exp_alpha_anim_em_desat	256	0	192=1 212=1 220=1
+gfx_exp_alpha_anim_em_i64	64	0	212=1 220=1
+gfx_exp_alpha_anim_wco_havok_em	256	0	212=1 220=1 228=-63 232=1
+gfx_exp_billow_md_anim_em	256	0	212=1 220=1
+gfx_exp_billow_md_anim_em_desat	256	0	192=1 212=1 220=1
+gfx_exp_fire_em	8	0	212=1 220=1
+gfx_exp_fireball_anim_em	20	0	212=1 220=1
+gfx_exp_underwater_bubble_em	64	0	212=1 220=1
+gfx_exp_underwater_bubble_em_i512	512	0	212=1 220=1
+gfx_fire_candle_sm_1_anim_em	256	0	212=1 220=1
+gfx_fire_flame_base_1_anim_em	256	0	212=1 220=1
+gfx_fire_flame_base_1_anim_em_i1024	1024	0	212=1 220=1
+gfx_fire_flame_base_1_anim_em_i128	128	0	212=1 220=1
+gfx_fire_flame_base_1_anim_em_i2048	2048	0	212=1 220=1
+gfx_fire_flame_base_1_anim_em_i2048_desat	2048	0	192=0.9 212=1 220=1
+gfx_fire_flame_base_1_anim_full_lite_em	256	0	192=0.35 212=1 216=0.82353 220=1
+gfx_fire_flame_base_1_anim_lit_full_dark_desat	256	0	192=1 212=1 220=0.19608
+gfx_fire_flame_base_2_anim_em	256	0	212=1 220=1
+gfx_fire_flame_base_2_anim_em_full_max_desat	256	0	192=1 212=1 220=1
+gfx_fire_flame_base_2_anim_em_i1024	1024	0	212=1 220=1
+gfx_fire_flame_base_2_anim_em_i2048	2048	0	212=1 220=1
+gfx_fire_flame_base_2_anim_em_i2048_desat	2048	0	192=0.9 212=1 220=1
+gfx_fire_flame_base_2_anim_full_lite_em	256	0	192=0.35 212=1 216=0.82353 220=1
+gfx_fire_flame_base_2_anim_lit_full_dark_desat	256	0	192=1 212=1 220=0.19608
+gfx_fire_flame_base_2_anim_lite_em_i1024	1024	0	212=1 216=0.82353 220=1
+gfx_fire_flame_base_2_anim_wco_havok_em	256	0	212=1 220=1 228=-63 232=1
+gfx_fire_flames_rolling_lg_1_anim_em	256	0	212=1 220=1
+gfx_fire_flames_rolling_lg_1_anim_em_nocull	256	0	212=1 220=1
+gfx_fire_flicker_anim_1_em	256	0	212=1 220=1
+gfx_fire_flicker_anim_2_em	256	0	212=1 220=1
+gfx_fire_flicker_anim_3_em	256	0	212=1 220=1
+gfx_fire_flicker_anim_4_em	256	0	212=1 220=1
+gfx_fire_flicker_anim_5_em	256	0	212=1 220=1
+gfx_fire_flicker_base_1_anim_em	256	0	212=1 220=1
+gfx_fire_flicker_base_1_anim_em_full_max_desat	256	0	192=1 212=1 220=1
+gfx_fire_flicker_base_1_anim_lit_full_dark_desat	256	0	192=1 212=1 220=0.19608
+gfx_fire_fuel_wide_md_1_anim_em	256	0	212=1 220=1
+gfx_fire_fuel_wide_md_1_anim_em_nocull	256	0	212=1 220=1
+gfx_fire_fuel_wide_sm_1_anim_em	256	0	212=1 220=1
+gfx_fire_fuel_wide_sm_1_anim_em_nocull	256	0	212=1 220=1
+gfx_fire_inferno_burst_short_1_anim_em	256	0	212=1 220=1
+gfx_fire_inferno_burst_short_1_anim_wco_havok_em	256	0	212=1 220=1 228=-63 232=1
+gfx_fire_inferno_burst_tall_1_anim_em	256	0	212=1 220=1
+gfx_fire_inferno_tall_1_anim_em	256	0	212=1 220=1
+gfx_fire_inferno_tall_1_anim_em_full_max_desat	256	0	192=1 212=1 220=1
+gfx_fire_inferno_tall_1_anim_em_i2048	2048	0	212=1 220=1
+gfx_fire_inferno_tall_1_anim_em_nocull	256	0	212=1 220=1
+gfx_fire_inferno_tall_2_anim_em	256	0	212=1 220=1
+gfx_fire_inferno_tall_2_anim_em_nocull	256	0	212=1 220=1
+gfx_fire_inferno_tall_thick_1_anim_em	256	0	212=1 220=1
+gfx_fire_inferno_tall_thin_1_anim_em	256	0	212=1 220=1
+gfx_fire_lick_anim_em	256	0	212=1 220=1
+gfx_fire_lick_anim_em_low_mem	256	0	212=1 220=1
+gfx_fire_trail_sam_em	0	0	192=128 212=1 220=1
+gfx_fire_trail_sam_gf_em	0	0	192=128 212=1 220=1
+gfx_fire_wall_crawl_1_anim_em	256	0	212=1 220=1
+gfx_flamethrower_fire_future_em	0	0	192=24 212=1 220=1
+gfx_flamethrower_smoke_future_em	0	0	192=24 212=1 220=1
+gfx_fog_slow_lg_anim_em	8	0	212=1 220=1
+gfx_fog_slow_lg_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_fog_slow_lg_anim_em_i1024	1024	0	212=1 220=1
+gfx_fog_slow_lg_anim_em_i512	512	0	212=1 220=1
+gfx_fog_slow_lg_anim_em_nocull	8	0	212=1 220=1
+gfx_fog_slow_lg_anim_em_oo	8	0	212=1 220=1
+gfx_fog_slow_md_anim_em	8	0	212=1 220=1
+gfx_fog_slow_md_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_fog_slow_md_anim_em_i512	512	0	212=1 220=1
+gfx_fog_slow_md_anim_em_nocull	8	0	212=1 220=1
+gfx_fog_slow_sm_anim_em	8	0	212=1 220=1
+gfx_fog_slow_sm_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_fog_slow_sm_anim_em_i32	32	0	212=1 220=1
+gfx_fog_slow_sm_anim_em_i512	512	0	212=1 220=1
+gfx_fog_slow_sm_anim_em_nocull	8	0	212=1 220=1
+gfx_fog_slow_wide_lg_anim_em	8	0	212=1 220=1
+gfx_fog_slow_wide_lg_anim_em_nocull	8	0	212=1 220=1
+gfx_fog_slow_wide_md_anim_em	8	0	212=1 220=1
+gfx_fog_slow_wide_md_anim_em_nocull	8	0	212=1 220=1
+gfx_fog_slow_wide_sm_anim_em	8	0	212=1 220=1
+gfx_fog_slow_wide_sm_anim_em_nocull	8	0	212=1 220=1
+gfx_fol_flower_petal_single_em	16	0	212=1 220=1
+gfx_fol_leaves_vine_em	10	0	212=1 220=1
+gfx_fxt_light_flare_phosphorous_em	8	0	212=1 220=1
+gfx_fxt_light_glow_square_em	8	0	212=1 220=1
+gfx_fxt_smk_light_em	8	0	212=1 220=1
+gfx_fxt_smk_trail_lit	0	0	212=1 220=1
+gfx_fxt_spark_single_em	8	0	212=1 220=1
+gfx_fxt_ui_heli_reticule_lit	0	0	212=1 220=1
+gfx_gas_blur_core_thick_arctic_em	256	0	212=1 220=1
+gfx_gas_blur_core_thick_desat_em	256	0	192=1 212=1 220=1
+gfx_gas_blur_core_thick_em	256	0	212=1 220=1
+gfx_gas_blur_core_thick_em_i48	32	0	212=1 220=1
+gfx_gas_blur_thin_desat_em	256	0	192=1 212=1 220=1
+gfx_gas_blur_thin_em	256	0	212=1 220=1
+gfx_gel_drops_em	16	0	212=1 220=1
+gfx_gel_drops_em_full_lite	50	0	212=0.02122 220=1
+gfx_gel_drops_em_i512	512	0	212=1 220=1
+gfx_gel_splat_em	16	0	212=1 220=1
+gfx_gel_splat_em_i256	256	0	212=1 220=1
+gfx_gel_splat_em_i256_nocull	256	0	212=1 220=1
+gfx_gel_splat_full_em	16	0	212=1 220=1
+gfx_gel_splat_molten_01_em	8192	0	212=1 220=1
+gfx_gel_splat_molten_02_em	8192	0	212=1 220=1
+gfx_gel_splat_molten_04_em	8192	0	212=1 220=1
+gfx_gel_splat_radial_em	16	0	212=1 220=1
+gfx_gel_splat_radial_em_i256	256	0	212=1 220=1
+gfx_gel_splat_side_em	16	0	212=1 220=1
+gfx_gel_splat_spread_em	16	0	212=1 220=1
+gfx_gel_splat_spread_em_flat	16	0	208=1 212=1 216=1 220=1
+gfx_gel_splat_string_em	16	0	212=1 220=1
+gfx_gel_splat_thick_em	16	0	212=1 220=1
+gfx_gel_splat_wide_em	16	0	212=1 220=1
+gfx_gel_splat_wide_em_i256	256	0	212=1 220=1
+gfx_gel_splat_wide_em_i256_nocull	256	0	212=1 220=1
+gfx_gel_trail_em	0	0	192=128 212=1 220=1
+gfx_gel_trail_lit	0	0	212=1 220=1
+gfx_genesis_115_sun	256	0	212=1 220=1
+gfx_gib_concrete_01_em	32	0	212=1 220=1
+gfx_gib_concrete_01_em_i256	256	0	212=1 220=1
+gfx_gib_concrete_02_em	32	0	212=1 220=1
+gfx_gib_concrete_02_em_i256	256	0	212=1 220=1
+gfx_gib_glass_01_em	8	0	212=1 220=1
+gfx_gib_glass_02_em	32	0	212=1 220=1
+gfx_gib_glass_02_em_i8	8	0	212=1 220=1
+gfx_gradient_hill_steep_em	0	0	192=8 212=1 220=1
+gfx_green_tracer	0	0	192=128 212=1 220=1
+gfx_keeper_symbols_zod_em	256	0	212=1 220=1
+gfx_laser	0	0	192=128 212=1 220=1
+gfx_laser_light	0	0	192=9999 212=1 220=1
+gfx_laser_viewmodel	0	0	192=128 212=1 220=1
+gfx_lf_artifact_10_em	512	0	212=1 220=1
+gfx_lf_streak_03	512	0	212=1 220=1
+gfx_light_blink_anim_em	16	0	212=1 220=1
+gfx_light_bokeh_soft_em	8	0	212=1 220=1
+gfx_light_core_hot_em	16	0	212=1 220=1
+gfx_light_core_hot_em_i1024	1024	0	212=1 220=1
+gfx_light_core_hot_em_i128_t2	128	0	212=1 220=1
+gfx_light_core_soft_em	16	0	212=1 220=1
+gfx_light_glow_square	8	0	212=1 220=1
+gfx_light_glow_square_i1024	1024	0	212=1 220=1
+gfx_light_incandescent_hot_em	16	0	212=1 220=1
+gfx_light_incandescent_hot_em_i128	128	0	212=1 220=1
+gfx_light_incandescent_hot_em_i2048	2048	0	212=1 220=1
+gfx_light_incandescent_hot_em_nocull	16	0	212=1 220=1
+gfx_light_incandescent_hot_lg	16	0	212=1 220=1
+gfx_light_laser_em_i2048	2048	0	212=1 220=1
+gfx_light_laser_trophy_em	128	0	212=1 220=1
+gfx_light_orb_hot_em	16	0	212=1 220=1
+gfx_light_orb_hot_em_blue	16	0	212=1 220=1
+gfx_light_orb_hot_em_i128	16	0	212=1 220=1
+gfx_light_orb_hot_em_i512	512	0	212=1 220=1
+gfx_light_phosphorous_blue_em	16	0	212=1 220=1
+gfx_light_phosphorous_em	32	0	212=1 220=1
+gfx_light_phosphorous_em_i1024	1024	0	212=1 220=1
+gfx_light_phosphorous_orange_em	1	0	212=1 220=1
+gfx_light_ray_cone_em	8	0	212=1 220=1
+gfx_light_ray_cone_em_i2048	2048	0	212=1 220=1
+gfx_light_ray_cone_em_zf	8	0	212=1 220=1
+gfx_light_ray_cubic_em	16	0	212=1 220=1
+gfx_light_ray_eclipse_em	16	0	212=1 220=1
+gfx_light_ray_solid_wide_em	16	0	212=1 220=1
+gfx_light_ray_solid_wide_em_nocull	16	0	212=1 220=1
+gfx_light_ray_spread_streaks_em	0	0	192=8 212=1 220=1
+gfx_light_ray_spread_streaks_em_i512	512	0	212=1 220=1
+gfx_light_ray_superwide_em	8	0	212=1 220=1
+gfx_light_ray_superwide_soft_em	8	0	212=1 220=1
+gfx_light_ray_thin_em	8	0	212=1 220=1
+gfx_light_ray_thin_soft_em	8	0	212=1 220=1
+gfx_light_ray_thin_soft_em_fadein	8	0	212=1 220=1
+gfx_light_ray_thin_soft_em_fadein_hicon	8	0	212=1 220=1
+gfx_light_ray_thin_soft_em_i12000	12000	0	212=1 220=1
+gfx_light_ray_thruster_em	16	0	212=1 220=1
+gfx_light_ray_thruster_em_i128	128	0	212=1 220=1
+gfx_light_ray_thruster_em_i128_nocull	128	0	212=1 220=1
+gfx_light_ray_wide_em	8	0	212=1 220=1
+gfx_light_ray_wide_em_nocull	8	0	212=1 220=1
+gfx_light_ray_wide_soft_em	8	0	212=1 220=1
+gfx_light_ray_wide_soft_em_i1024	1024	0	212=1 220=1
+gfx_light_ray_wide_straight_em	16	0	212=1 220=1
+gfx_light_taillight_em	16	0	212=1 220=1
+gfx_light_taillight_em_i1024	1024	0	212=1 220=1
+gfx_lightning_beam_em	16	0	212=1 220=1
+gfx_lightning_beam_em_i1000	1000	0	212=1 220=1
+gfx_lightning_beam_em_i8192	16	0	212=1 220=1
+gfx_lightning_beam_em_nocull	16	0	212=1 220=1
+gfx_lightning_beam_trail_em	0	0	192=256 212=1 220=1
+gfx_lightning_beam_trail_em_i1024	1024	0	212=1 220=1
+gfx_lightning_beam_trail_em_nocull	0	0	192=256 212=1 220=1
+gfx_lightning_bolt_ground_blur_em_i32	32	0	212=1 220=1
+gfx_lightning_bolt_ground_em	16	0	212=1 220=1
+gfx_lightning_bolt_ground_em_i1024	1024	0	212=1 220=1
+gfx_lightning_bolt_ground_em_i2048_t2	2048	0	212=1 220=1
+gfx_lightning_bolt_ground_em_i32	32	0	212=1 220=1
+gfx_lightning_bolt_ground_em_nocull	16	0	212=1 220=1
+gfx_lightning_bolt_trail_em	0	0	192=16 212=1 220=1
+gfx_lightning_bolt_trail_em_i256	0	0	192=256 212=1 220=1
+gfx_lightning_cloud_bolt_em	16	0	212=1 220=1
+gfx_lightning_cloud_bolt_em_i512	512	0	212=1 220=1
+gfx_lightning_cloud_em	16	0	212=1 220=1
+gfx_muzl_side_core_01_em	512	0	212=1 220=1
+gfx_nixnumbers_em	10	0	212=1 220=1
+gfx_nuke_cloud_hi_res_em	1024	0	212=1 220=1
+gfx_projector_screen_em	32	0	212=1 220=1
+gfx_red_tracer	0	0	192=128 212=1 220=1
+gfx_ring_hvy_em	8	0	212=1 220=1
+gfx_ring_thin	64	0	212=1 220=1
+gfx_ring_thin_nocull	64	0	212=1 220=1
+gfx_sam_trail_smoke_em	0	0	192=8 212=1 220=1
+gfx_sam_trail_smoke_lit	0	0	212=1 220=1
+gfx_shockwave_anim_em	16	0	212=1 220=1
+gfx_shockwave_anim_em_i256	256	0	212=1 220=1
+gfx_shockwave_anim_em_nocull	16	0	212=1 220=1
+gfx_shockwave_elec_anim_em	16	0	212=1 220=1
+gfx_shockwave_elec_anim_em_i2048	2048	0	212=1 220=1
+gfx_shockwave_fire_anim_em	16	0	212=1 220=1
+gfx_shockwave_fire_anim_em_i2048	2048	0	212=1 220=1
+gfx_shockwave_fire_anim_em_i2048_nocull	2048	0	212=1 220=1
+gfx_smk_billow_sm_anim_em	32	0	212=1 220=1
+gfx_smk_billow_thick_anim_em	32	0	212=1 220=1
+gfx_smk_billow_whisp_anim_em	32	0	212=1 220=1
+gfx_smk_billow_whisp_anim_full_lite_em	32	0	212=1 216=0.68627 220=1
+gfx_smk_cigar_whisp_lit_em_i32	32	0	212=1 220=1
+gfx_smk_explosion_01_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_smk_explosion_01_anim_em_full_dark_i1024	1024	0	212=1 220=0.37647
+gfx_smk_explosion_02_anim_em_full_dark	8	0	212=1 220=0.37647
+gfx_smk_puff_volume_varied_em	16	0	212=1 220=1
+gfx_smk_puff_volume_varied_em_i256	256	0	212=1 220=1
+gfx_smk_puff_volume_varied_em_i8	8	0	212=1 220=1
+gfx_smk_rolling_dense_lg_anim_em	8	0	212=1 220=1
+gfx_smk_rolling_dense_lg_anim_em_full_dark	8	0	212=1 220=0.19608
+gfx_smk_tendril_1_em	32	0	212=1 220=1
+gfx_smk_tendril_2_em	32	0	212=1 220=1
+gfx_smk_tracer_chaser_trail_em	0	0	192=600 212=1 220=1
+gfx_smk_trail_billow_em_no_grf	0	0	192=8 212=1 220=1
+gfx_smk_trail_billow_high_gray_lit	0	0	208=0.15593 212=1 216=0.31373 220=0.66667
+gfx_smk_trail_billow_lit	0	0	212=1 220=1
+gfx_smk_trail_sam_gf_lit	0	0	212=1 220=1
+gfx_smk_trail_wispy_lit	0	0	212=1 220=1
+gfx_smk_trail_wispy_lit_em	0	0	192=8 212=1 220=1
+gfx_smk_trail_wispy_lit_em_i2048	0	0	192=2048 212=1 220=1
+gfx_smk_whisp_anim_02_em	8	0	212=1 220=1
+gfx_smk_whisp_anim_em	8	0	212=1 220=1
+gfx_smk_wisp_string_em	250	0	212=1 220=1
+gfx_snow_flake_flurry_01_em	8	0	212=1 220=1
+gfx_snow_flake_flurry_02_em	8	0	212=1 220=1
+gfx_snow_flake_flurry_03_em	8	0	212=1 220=1
+gfx_snow_flakes_em	8	0	212=1 220=1
+gfx_snow_hail_em	1	0	212=1 220=1
+gfx_spark_blink_anim_blue_em	1024	0	212=1 220=1
+gfx_spark_blink_anim_em	512	0	212=1 220=1
+gfx_spark_blink_anim_em_i12000	12000	0	212=1 220=1
+gfx_spark_blink_anim_orange_em	1024	0	212=1 220=1
+gfx_spark_grind_anim_blue_em	1024	0	212=1 220=1
+gfx_spark_grind_anim_em	512	0	212=1 220=1
+gfx_spark_grind_anim_em_i12000	12000	0	212=1 220=1
+gfx_spark_grind_anim_orange_em	1024	0	212=1 220=1
+gfx_spark_grind_light_anim_em	512	0	212=1 220=1
+gfx_spark_omni_desat_em	2048	0	192=1 212=1 220=1
+gfx_spark_omni_em	512	0	212=1 220=1
+gfx_spark_rndhit_blue_em	1024	0	212=1 220=1
+gfx_spark_rndhit_core_em	512	0	212=1 220=1
+gfx_spark_rndhit_em	512	0	212=1 220=1
+gfx_spark_rndhit_orange_em	1024	0	212=1 220=1
+gfx_spark_single_blue_em	1024	0	212=1 220=1
+gfx_spark_single_em	512	0	212=1 220=1
+gfx_spark_single_em_i12000	12000	0	212=1 220=1
+gfx_spark_single_orange_em	1024	0	212=1 220=1
+gfx_steam_anim_em	8	0	212=1 220=1
+gfx_teleport_shapes_em	10	0	212=1 220=1
+gfx_tracer	0	0	192=128 212=1 220=1
+gfx_tracer_aa_em	128	0	212=1 220=1
+gfx_tracer_claw	0	0	192=128 212=1 220=1
+gfx_tracer_enemy	0	0	192=128 212=1 220=1
+gfx_trail_discgun_em	0	0	192=8 212=1 220=1
+gfx_trail_laser_em	0	0	192=16 212=1 220=1
+gfx_trail_laser_end_em	16	0	212=1 220=1
+gfx_trail_laser_lit	0	0	212=1 220=1
+gfx_trail_laser_lit_gf_shallow	0	0	212=1 220=1
+gfx_trail_tracer_tracker	0	0	192=600 212=1 220=1
+gfx_ui_arrow_em	64	0	212=1 220=1
+gfx_ui_footstep_em_nocull	2048	0	212=1 220=1
+gfx_ui_heli_reticule_em	128	0	212=1 220=1
+gfx_ui_particulates_em	64	0	212=1 220=1
+gfx_ui_particulates_full_max_desat_em	64	0	192=1 212=1 220=1
+gfx_ui_particulates_full_max_desat_em_i2048	2048	0	192=1 212=1 220=1
+gfx_ui_ring_thin	64	0	212=1 220=1
+gfx_ui_square	256	0	212=1 220=1
+gfx_ui_tracker_em_nocull	1024	0	212=1 220=1
+gfx_ui_tracker_em_nocull_zmb	32	0	212=1 220=1
+gfx_ui_trail_particulates_em	0	0	192=64 212=1 220=1
+gfx_ui_trail_particulates_em_desat	0	0	192=64 200=1 212=1 220=1
+gfx_ui_trail_particulates_em_desat_grf70	0	0	192=64 200=1 212=1 220=1
+gfx_ui_vtol_beam_ring_brackets	64	0	212=1 220=1
+gfx_ui_zmb_bgb_revive_em	16	0	212=1 220=1
+gfx_ui_zmb_bgb_zmoney_em	16	0	212=1 220=1
+gfx_water_bubble_em	8	0	212=1 220=1
+gfx_water_bubble_int1_anim_em	2	0	212=1 220=1
+gfx_water_bubble_int1_anim_em_i128	128	0	212=0.02122 220=1
+gfx_water_bubble_round_em	8	0	212=1 220=1
+gfx_water_bubble_single_alt_anim_em	8	0	212=1 220=1
+gfx_water_bubble_single_anim_em	8	0	212=1 220=1
+gfx_water_bubbledeath_group1_anim_em	8	0	212=1 220=1
+gfx_water_bubbledeath_group1_em	8	0	212=1 220=1
+gfx_water_drip_em	8	0	212=1 220=1
+gfx_water_drip_em_outdoor	8	0	212=1 220=1
+gfx_water_droplet_em	8	0	212=1 220=1
+gfx_water_fall_beads_anim_em	8	0	212=1 220=1
+gfx_water_fall_beads_anim_em_nocull	8	0	212=1 220=1
+gfx_water_fall_crumble_anim_em	8	0	212=1 220=1
+gfx_water_fall_spill_anim_em	8	0	212=1 220=1
+gfx_water_fall_spill_anim_em_nocull	8	0	212=1 220=1
+gfx_water_fall_w_anim_em	8	0	212=1 220=1
+gfx_water_fall_w_anim_em_nocull	8	0	212=1 220=1
+gfx_water_ring_em	128	0	212=1 220=1
+gfx_water_ripple_anim_em	8	0	212=1 220=1
+gfx_water_ripple_anim_em_nocull	16	0	212=1 220=1
+gfx_water_splash_cone_anim_em	8	0	212=1 220=1
+gfx_water_splash_cone_anim_em_i256	256	0	212=1 220=1
+gfx_water_splash_cone_spread_anim_em	32	0	212=1 220=1
+gfx_water_splash_cone_spread_anim_em_i256	256	0	212=1 220=1
+gfx_water_splash_core_triangle_anim_em	8	0	212=1 220=1
+gfx_water_splash_em	8	0	212=1 220=1
+gfx_water_splash_em_i64	64	0	212=1 220=1
+gfx_water_splash_em_outdoor	8	0	212=1 220=1
+gfx_water_splash_gush_anim_em_i256	256	0	212=1 220=1
+gfx_water_splash_low_anim_em	8	0	212=1 220=1
+gfx_water_splash_puddle_anim_em_i256	256	0	212=1 220=1
+gfx_water_splash_radial_anim_em	8	0	212=1 220=1
+gfx_water_splash_radial_anim_em_i256	256	0	212=1 220=1
+gfx_water_splash_side_bits_em	8	0	212=1 220=1
+gfx_water_splash_side_spray_em	8	0	212=1 220=1
+gfx_water_splash_spread_anim_em	8	0	212=1 220=1
+gfx_water_splash_stringy_anim_em	8	0	212=1 220=1
+gfx_water_splash_stringy_anim_em_outdoor	8	0	212=1 220=1
+gfx_water_splash_swirl_anim_em	32	0	212=1 220=1
+gfx_water_splash_swirl_anim_em_i256	256	0	212=1 220=1
+gfx_water_splash_swirl_anim_em_outdoor	32	0	212=1 220=1
+gfx_water_splash_tall_center_anim_em	8	0	212=1 220=1
+gfx_water_splash_tall_center_anim_em_i256	256	0	212=1 220=1
+gfx_water_splash_trident_anim_em	8	0	212=1 220=1
+gfx_water_splash_wall_md_anim_em	8	0	212=1 220=1
+gfx_water_splash_wall_sm_anim_em_nocull	8	0	212=1 220=1
+gfx_water_splash_wide_anim_em	16	0	212=1 220=1
+gfx_water_splash_wide_anim_em_outdoor	16	0	212=1 220=1
+gfx_web_patch_em	16	0	212=1 220=1
+gfx_web_strands_03_em	8	0	212=1 220=1
+gfx_wolf_footprint_zmb	8	0	212=1 220=1
+hud_arrow_body	0	0	192=30 212=1 220=1
+hud_arrow_body_impact	0	0	192=100 212=1 220=1
+hud_arrow_body_perpendicular	0	0	192=30 212=1 220=1
+hud_arrow_body2	0	0	192=30 212=1 220=1
+hud_outline_predator	0	0	188=3 192=1.5 196=0.0001 208=0.7 212=0.94 216=0.98 220=64
+hud_outline_predator_camo_active_enemy	0	0	188=2 192=5 196=0.0001 208=0.7 212=0.94 216=0.98 220=64
+hud_outline_predator_camo_active_enemy_scorestreak	0	0	188=3 192=1.5 196=0.0001 208=0.4 212=0.5 216=1.5 220=64
+hud_outline_predator_scorestreak	0	0	188=2 192=7 196=0.2 208=0.4 212=0.5 216=1.5 220=64
+mtl_attach_t7_kill_counter_ui3d	0	0	160=1 164=1 168=1 172=1 180=1 192=400 208=1 212=0.29253 216=0.007 220=1
+mtl_attach_t7_optic_thermal_scope_inside	0.0382	1	176=0.01669 180=0.00702 188=1 196=17 204=20 208=13.568 212=0.00641 216=0.04971 220=0.01894 232=3.9
+mtl_c_54i_snip_helm_camglow	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 196=13 204=4 208=1 212=1 216=1 220=1 232=0.2
+mtl_c_ega_vtolpilot_armor	0.29523	1	160=1 164=1 168=1 176=0.39676 180=0.3502 188=1 196=15 204=8 212=1 216=1 220=1
+mtl_c_gen_eye_dannyli_dni	0	60	64=0.2 68=0.2 180=17 188=0.45 192=0.844 196=0.2 208=0.42869 212=0.83077 216=0.86316 220=2
+mtl_c_gen_eye_hendricks_dni	0	40	64=0.2 68=0.2 180=17 188=0.45 192=0.844 196=0.2 208=0.42869 212=0.83077 216=0.86316 220=64
+mtl_c_gen_eye_playerfemale_dni	0	40	64=0.2 68=0.2 180=17 188=0.45 192=0.844 196=0.2 208=0.43415 212=1 216=0.86478 220=64
+mtl_c_gen_eye_playermale_dni	0	40	64=0.2 68=0.2 180=17 188=0.42 192=0.844 196=0.2 208=0.43415 212=1 216=0.86478 220=64
+mtl_c_nrc_cqb_helmet_camera_lens	1	1	160=1 164=1 168=1 176=1 180=1 188=1 196=17 204=10 212=1 216=1 220=1
+mtl_c_nrc_cqb_helmet_lens	1	1	160=1 164=1 168=1 176=1 180=1 188=1 196=17 204=5 212=1 216=1 220=1 232=0.02
+mtl_c_t7_zm_dlchd_moon_spacedog_lights	0	1	160=1 164=1 168=1 188=1 196=17 204=2.7 212=1 216=1 220=1 232=0.01
+mtl_c_t7_zm_dlchd_moon_spacedog_lights_antenna	0	1	160=1 164=1 168=1 188=1 196=17 204=2.7 212=1 216=1 220=1
+mtl_c_t7_zm_dlchd_origins_mech_neck_shell_b	0.33245	1	160=1 164=1 168=1 176=0.26514 180=0.31828 188=1 196=12 204=8 212=0.93869 216=0.77259
+mtl_c_zom_dlc1_mechzombie_arm_cannon_a	0.19807	1	160=1 164=1 168=1 176=0.19807 180=0.19807 188=1 196=13 204=8 212=1 216=1 220=1
+mtl_c_zom_dlc1_mechzombie_faceplate	0.19807	1	160=1 164=1 168=1 176=0.19807 180=0.19807 188=1 196=13 204=0.9 212=1 216=1 220=1
+mtl_c_zom_dlc1_mechzombie_neck_shell_a	0.26636	1	160=1 164=1 168=1 176=0.26636 180=0.26636 188=1 196=13 204=8 208=8 212=1 216=1 220=1 232=0.005
+mtl_c_zom_dlc1_mechzombie_neck_shell_b	0.26636	1	160=1 164=1 168=1 176=0.26636 180=0.26636 188=1 196=13 204=8 208=8.448 212=1 216=0.36136 232=0.005
+mtl_c_zom_dlc3_rus_raz_backpack	0.41788	1	160=1 164=1 168=1 176=0.35537 180=0.40039 188=1 192=2 196=14 204=8 212=0.08866 216=0.08328 220=0.03607 232=0.001
+mtl_c_zom_dlc3_rus_raz_cannon	0.41788	1	160=1 164=1 168=1 176=0.35537 180=0.40039 188=1 192=2 196=15 204=8 212=0.08866 216=0.08328 220=0.03607 232=0.001
+mtl_c_zom_dlc3_rus_raz_shoulder_rt	0.23455	1	160=1 164=1 168=1 176=0.20755 180=0.22193 188=1 196=11 204=8 208=0.0001 212=0.08866 216=0.08328 220=0.03607
+mtl_c_zom_zod_keeper_bare_black_cloth	0.2831	1	160=1 164=1 168=1 176=0.99997 180=0.70829 188=1 192=1 196=16 204=8 212=0.25016
+mtl_c_zom_zod_keeper_hooded_black_additional_pieces	0.2831	1	160=1 164=1 168=1 176=0.99997 180=0.70829 188=1 192=2 196=13 204=8 212=0.25016
+mtl_c_zom_zod_keeper_hooded_black_cloth	0.2831	1	160=1 164=1 168=1 176=0.99997 180=0.70829 188=1 192=1 196=15 204=8 212=0.25016
+mtl_hacker_tool_breaching	1	0.8388	188=1 192=1 196=25 208=6 212=6 228=0.00112 236=1
+mtl_hacker_tool_hacked	2	1	188=4 192=0.1 196=10 200=1 208=2 212=2 228=1 232=1 236=1
+mtl_hacker_tool_hacking	1	0.01444	188=1 192=0.1 196=25 208=6 212=6 228=0.01444 232=0.93869 236=1
+mtl_p7_core_t7_cp_hud_ability_icon_actamo_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.08866 216=0.54572 220=0.00972 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_cacophany_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.92158 216=0.10699 220=0.00605 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_concussive_wave_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.08866 216=0.54572 220=0.00972 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_es_strike_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.92158 216=0.10702 220=0.00605 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_exobreakdown_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.06848 216=0.43415 220=0.88792 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_fireflyswarm_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.9131 216=0.10702 220=0.00605 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_hijack_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.06848 216=0.43415 220=0.88792 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_iffoverride_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.06663 216=0.43415 220=0.88792 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_immolation_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.92158 216=0.10702 220=0.00605 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_malfunction_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.08866 216=0.54572 220=0.00972 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_misdirection_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.92158 216=0.10702 220=0.00605 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_mrpukey_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.92158 216=0.10702 220=0.00605 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_overdrive_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.08866 216=0.54572 220=0.00972 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_rapidstrike_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.08866 216=0.54572 220=0.00972 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_ravagecore_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.06848 216=0.43966 220=0.88792 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_sensory_overload_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.92158 216=0.10702 220=0.00605 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_servoshort_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.06848 216=0.43415 220=0.88792 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_smokescreen_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.08866 216=0.54572 220=0.00972 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_surge_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.00605 216=0.57758 220=0.92158 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_systemoverload_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.0252 216=0.70209 220=0.90466 232=0.04
+mtl_p7_core_t7_cp_hud_ability_icon_unstoppableforce_image	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=4 196=14 204=10 208=4.368 212=0.08866 216=0.54572 220=0.00972 232=0.04
+mtl_p7_fra_file_drop_neutral_dark	0	0.913	160=0.11697 164=0.11697 168=0.11697 172=1 176=17 180=17 192=0.001 208=1 212=1 216=1 228=0.92151 232=0.92151
+mtl_p7_fra_file_drop_neutral_light	0	0.913	160=1 164=1 168=1 172=1 176=17 180=17 192=0.001 208=1 212=1 216=1 228=0.92151 232=0.92151
+mtl_p7_light_fluorescent_subway_bulb	0.54566	1	160=0.24228 164=0.24228 168=0.24228 176=0.53944 180=0.54566 188=1 196=17 204=12 208=0.5 212=0.54572 216=1 220=0.92006
+mtl_p7_perk_t7_perk_base_backlit_blue	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=6 196=17 204=8 208=0.5 212=0.00562 220=0.87962 232=0.05
+mtl_p7_perk_t7_perk_base_backlit_cp_blue	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=6 196=17 204=8 208=0.5 212=0.01681 216=0.16513 220=0.59062 232=0.05
+mtl_p7_perk_t7_perk_base_backlit_cp_green	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=6 196=17 204=8 208=0.5 212=0.04092 216=0.521 220=0.02315 232=0.05
+mtl_p7_perk_t7_perk_base_backlit_cp_orange	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=6 196=17 204=8 208=0.5 212=0.90466 216=0.15896 220=0.00182 232=0.05
+mtl_p7_perk_t7_perk_base_backlit_green	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=6 196=17 204=8 208=0.5 216=0.51492 220=0.00136 232=0.05
+mtl_p7_perk_t7_perk_base_backlit_red	0.54566	1	160=1 164=1 168=1 176=0.53944 180=0.54566 188=1 192=6 196=17 204=8 208=0.5 212=0.78354 232=0.05
+mtl_p7_zm_asc_cabinet_electronic_light_buttons	0.54566	1	160=0.15896 164=0.15396 168=0.13731 176=0.53944 180=0.54566 188=1 196=17 204=1.3 212=1 216=1 220=1
+mtl_p7_zm_asc_panel_glass_green	0.54566	1	160=0.04971 164=0.13563 168=0.03071 176=0.53944 180=0.54566 188=1 196=8 204=1.65 208=3.968 212=0.06018 216=0.521 220=0.02236
+mtl_p7_zm_asc_panel_glass_red	0.54566	1	160=0.45641 164=0.00236 168=0.00236 176=0.53944 180=0.54566 188=1 196=8 204=1.65 208=5.248 212=0.36131 216=0.00193 220=0.00193
+mtl_p7_zm_bgb_divinium_counter_01	0.52707	1	160=0.0382 164=0.0382 168=0.0382 176=0.95591 180=0.6307 188=1 196=8 204=4 212=1 216=1 220=1
+mtl_p7_zm_ctl_console_dodads2_emissive	0.21586	1	160=1 164=1 168=1 176=0.21586 180=0.21586 188=1 196=17 204=2 212=1 216=0.73492 220=0.31855
+mtl_p7_zm_ctl_console_dodads2_emissive_blue	0.21586	1	160=1 164=1 168=1 176=0.21586 180=0.21586 188=1 192=6 196=17 204=8 212=0.0319 216=0.0319 220=0.10224
+mtl_p7_zm_ctl_console_dodads2_emissive_green	0.21586	1	160=1 164=1 168=1 176=0.21586 180=0.21586 188=1 192=6 196=17 204=8 212=0.0319 216=0.10224 220=0.0319
+mtl_p7_zm_ctl_console_dodads2_emissive_red	0.21586	1	160=1 164=1 168=1 176=0.21586 180=0.21586 188=1 192=6 196=17 204=8 212=0.10224 216=0.0319 220=0.0319
+mtl_p7_zm_ctl_console_dodads2_emissive_white	0.21586	1	160=1 164=1 168=1 176=0.21586 180=0.21586 188=1 192=6 196=17 204=8 212=0.0648 216=0.06127 220=0.04375
+mtl_p7_zm_ctl_fuse_brass	0.22533	1	160=0.03955 164=0.03955 168=0.03955 176=0.45079 180=0.38881 188=1 196=17 204=4 212=0.04971 216=0.56805 220=1
+mtl_p7_zm_ctl_fuse_gold	0.2831	1	160=0.03955 164=0.03955 168=0.03955 176=0.99997 180=0.70829 188=1 196=17 204=4 212=0.04971 216=0.56805 220=1
+mtl_p7_zm_ctl_fuse_metal	0.54565	1	160=0.03955 164=0.03955 168=0.03955 176=0.53943 180=0.54565 188=1 196=17 204=4 212=0.04971 216=0.56805 220=1
+mtl_p7_zm_ctl_undercroft_pyramid_plate	0.19807	0	160=1 164=1 168=1 176=1 180=0.65693 188=1 196=17 204=8 212=1 216=1 220=1
+mtl_p7_zm_dlc4_115_sun	0	0.0002	188=12 208=15.5 212=0.015 216=1 220=1 228=0.0001 232=0.12 236=0.8
+mtl_p7_zm_gen_apoth_corpt_engine_head_01	0.2831	1	160=1 164=1 168=1 176=0.99997 180=0.70829 188=1 192=1.5 196=17 204=3 212=0.08438 216=0.1417 220=0.92158
+mtl_p7_zm_gen_challenge_medal_03_eye	0.06301	1	160=1 164=1 168=1 176=1 180=0.06301 188=1 192=6 196=17 204=3 208=40 212=0.85499
+mtl_p7_zm_gen_dark_arena_lava_pool_01	0	0.0273	188=35 208=20 212=0.1 216=1 220=1 228=0.0001 232=4.06 236=3
+mtl_p7_zm_kin_console_electric_glass	0.54566	1	160=0.521 164=0.40724 168=0.02217 176=0.53944 180=0.54566 188=1 196=17 204=1.25 212=1 216=1 220=1
+mtl_p7_zm_kin_console_electric_glass_green	0.54566	1	160=0.04971 164=0.13563 168=0.03071 176=0.53944 180=0.54566 188=1 196=8 204=1.25 212=1 216=1 220=1
+mtl_p7_zm_kin_console_electric_glass_red	0.54566	1	160=0.1912 164=0.02843 168=0.02843 176=0.53944 180=0.54566 188=1 196=8 204=1.25 212=1 216=1 220=1
+mtl_p7_zm_kin_console_electric_glass_white	0.54566	1	160=0.36625 164=0.36625 168=0.36625 176=0.53944 180=0.54566 188=1 196=17 204=1.25 212=1 216=1 220=1
+mtl_p7_zm_moo_console_panel_side_yellow	0.1	0	64=1.8 68=1.8 160=0.0648 164=0.0648 168=0.0648 172=1 180=7 192=8 208=0.34191 212=0.18786 216=0.01976 220=1 228=0.1
+mtl_p7_zm_moo_panel_teleporter_set_emissive_blue	1	0	64=2 68=2 160=0.35957 164=0.61229 168=0.78354 172=1 180=13 192=1 208=0.14413 212=0.59328 216=1
+mtl_p7_zm_ori_speaker_tube_copper	0.12121	1	164=1 168=0.30492 176=0.94731 180=0.29392 188=1 196=13 204=8 212=1 216=0.20868
+mtl_p7_zm_ori_speaker_tube_steel_emissive	0.45637	1	160=1 164=1 168=1 176=0.52092 180=0.48508 188=1 192=4 196=14 204=16 212=1 216=0.27712 220=0.00913
+mtl_p7_zm_sha_crystal_set_crystal	0	1	188=1 196=17 204=0.5 208=2.44 212=1 216=1 220=1 228=1
+mtl_p7_zm_zod_bubblegum_machine_filament	0.2831	0	160=1 164=0.53025 168=0.00061 176=0.99997 180=0.70829 188=1 196=17 204=20 208=1 212=1 216=0.92175 220=0.00061 232=1
+mtl_t7_camo_diamond_inlay_test	0	0.3	160=0.15354 164=0.8388 168=0.47806 188=1 192=10.7 196=17 200=1 208=-60.7 212=120.1 216=0.02 220=0.01 228=0.2 232=0.2 236=0.2
+mtl_t7_camo_zmbhd_bo1_pap	0	1	160=1 164=1 168=1 188=1 196=13 212=1 216=1 220=1 232=1
+mtl_t7_wpn_p08_optic_inside	0	1	176=0.1126 180=0.12744 196=15 204=2 208=5 212=0.30499 216=0.05166 220=0.01062 232=0.09
+mtl_veh_t7_dlc_zm_zeppelin	0	1	160=1 164=1 168=1 188=1 196=17 204=8 212=0.49693 216=0.47957 220=0.30977
+mtl_veh_t7_drone_dart_body01_lens	0	0	160=1 164=1 168=1 176=1 180=0.21586 188=1 196=12 204=500 208=5 212=1 216=0.21586 232=0.1
+mtl_veh_t7_drone_siege_misc_gls_blue_emm	1	0	160=1 164=1 168=1 176=0.12214 180=0.13201 188=1 192=6 196=12 204=100 212=0.12214 216=0.13201 220=1
+mtl_veh_t7_drone_srv_blimp_parts_emm_orng	0	0	160=1 164=1 168=1 176=1 180=0.49693 188=1 192=6 196=15 204=500 212=1 216=0.49693
+mtl_veh_t7_mil_vtol_gunship_minigun_gls_orng	0	0	160=1 164=1 168=1 176=1 180=0.2159 188=1 192=6 196=15 204=50 212=1 216=1 220=1
+mtl_veh_t7_mil_vtol_gunship_minigun_gls_red	0	0	160=1 164=1 168=1 176=0.5972 188=1 192=6 196=15 204=50 212=1 216=1 220=1
+mtl_veh_t7_mil_vtol_gunship_minigun_gls_ylw	0.11444	0	160=1 164=1 168=1 176=0.88647 180=1 188=1 192=6 196=15 204=50 212=1 216=1 220=1
+mtl_veh_t7_quadtank_leg_gls_amber_emm	0.03955	0	160=0.6376 164=0.14126 168=0.03955 176=0.64448 180=0.14413 188=1 196=17 204=100 212=0.6376 216=0.1413 220=0.03955 232=0.1
+mtl_veh_t7_vtol_egypt_body_bottom_lightglass	0	1	176=1 180=0.27884 188=1 196=2 204=20 208=6.4 212=1 216=0.02954 232=0.2
+mtl_veh_t7_vtol_egypt_body_engine_light_red	0.00593	0	176=0.42327 180=0.00593 188=1 192=5 196=14 204=20 212=1 232=0.2
+mtl_veh_t7_vtol_egypt_body_sponson_green_light	0.67719	0	176=0.14413 180=1 188=1 196=2 204=20 216=0.7454 220=0.42293 232=0.2
+mtl_veh_t7_vtol_egypt_body_sponson_red_light	0.00593	0	176=0.42327 180=0.00593 188=1 196=2 204=20 212=1 232=0.2
+mtl_veh_t7_vtol_egypt_int_misc_light_wht	0.6376	0	160=0.17672 164=0.21741 168=0.27468 176=0.6376 180=0.6376 188=1 192=6 196=10 204=150 212=0.87137 216=0.09573 220=0.02745 232=0.1
+mtl_veh_t7_vtol_nrc_wing_in_emm_ylw	0.02416	0	160=1 164=1 168=1 176=0.97344 180=0.38643 188=1 192=6 196=17 204=50 212=0.18489 216=0.14126 220=1
+mtl_wpn_t7_zmb_bow_storm_missile_fletching	0.03955	1	160=0.7011 164=0.96543 168=1 176=0.03955 180=0.03955 188=1 196=17 204=60 208=0.128 212=0.01609 216=0.01869 220=0.42327 228=1
+mtl_wpn_t7_zmb_lil_arnie_in_the_jar	0.02315	1	160=1 164=1 168=1 176=0.02315 180=0.02315 188=1 192=6 196=17 204=50 208=0.708 212=0.05613 216=0.07819 220=0.02217 228=1
+mtl_wpn_t7_zmb_zod_idg_ammo	0.03955	1	160=1 164=1 168=1 176=0.03955 180=0.03955 188=1 192=4 196=13 204=1200 208=9.6 212=0.82279 216=0.07225 220=0.00243 232=0.01
+mtl_wpn_t7_zmb_zod_tentacle_electric_detail	0.1	0	64=8 68=2 160=1 164=1 168=1 172=1 180=17 192=24 196=1 208=0.07421 212=0.76053 216=0.61721 220=1
+t7_zm_ori_the_crazy_place_lava	0	0.0273	188=12 208=10 212=0.04 216=1 220=1 228=0.0001 232=10 236=1
